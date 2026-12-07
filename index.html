@@ -166,6 +166,7 @@ window.MathJax={
       <button data-p="ch1">Ch 1 · Data</button>
       <button data-p="ch2">Ch 2 · Likelihood</button>
       <button data-p="ch4">Ch 4 · Estimation</button>
+      <button data-p="recap">★ Recap · Pre-Midterm</button>
       <button data-p="ch5">Ch 5 · Testing</button>
       <button data-p="ch6">Ch 6 · Regression</button>
       <button data-p="ch7">Ch 7 · Goodness of Fit</button>
@@ -871,6 +872,92 @@ window.MathJax={
 
   <h3>Practice problems — Chapter 4</h3>
   <div id="prac-ch4"></div>
+</section>
+
+<!-- ============================ PRE-MIDTERM RECAP ============================ -->
+<section class="panel" id="recap">
+  <span class="pill">PRE-MIDTERM RECAP</span>
+  <h1 style="margin:.3rem 0">The Ch 1, 2 &amp; 4 toolkit you carry into Ch 5–8</h1>
+  <p class="lead">You already learned Chapters 1, 2 and 4 for the midterm, so this is <b>not</b> a re-teach — it's a tight summary of exactly the pre-midterm tools that the post-midterm chapters stand on. Skim it, confirm every line still clicks, and you'll never get stuck in Ch 5–8 because a foundation slipped. (Learning 5–8 fresh? Those chapters each start with a from-zero "in plain English" walkthrough — this tab is just the bridge.)</p>
+
+  <div class="callout intuition"><span class="tag">Why these three chapters matter after the midterm</span>
+  <p style="margin-top:.4rem">Almost nothing in Ch 5–8 is truly new machinery — it's the Ch 1/2/4 toolkit pointed at new questions. This map is the whole reason to review:</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Pre-midterm tool</th><th>From</th><th>Where it powers the post-midterm material</th></tr>
+    <tr><td>Relative likelihood $R(\theta)=L(\theta)/L(\hat\theta)$ and log-likelihood $\ell(\theta)$</td><td>Ch 2</td><td><b>Ch 5</b> likelihood-ratio test $\Lambda=-2\ln R$; <b>Ch 7</b> $\lambda=2\sum y\ln(y/e)$</td></tr>
+    <tr><td>Pivotal quantity $\frac{\bar Y-\mu}{S/\sqrt n}\sim t(n-1)$</td><td>Ch 4</td><td><b>Ch 5</b> every Gaussian test reuses the same pivot; <b>Ch 6</b> slope test uses $t(n-2)$</td></tr>
+    <tr><td>The $t$ and $\chi^2$ distributions</td><td>Ch 4</td><td><b>Ch 5–7</b> every p-value is a tail of $t$, $\chi^2$ or $G(0,1)$</td></tr>
+    <tr><td>The sums $S_{xx},S_{xy},S_{yy}$ and correlation</td><td>Ch 1</td><td><b>Ch 6</b> $\hat\beta=S_{xy}/S_{xx}$, $s_e^2$, every regression interval</td></tr>
+    <tr><td>MLE recipe &amp; the MLE table</td><td>Ch 2</td><td><b>Ch 5/7</b> you must find $\hat\theta$ (and $\hat\theta_0$ under $H_0$) before any likelihood-ratio statistic</td></tr>
+    <tr><td>CI $\leftrightarrow$ coverage logic; "report a range, not a point"</td><td>Ch 4</td><td><b>Ch 5</b> the CI$\leftrightarrow$test duality; <b>Ch 6</b> mean-response vs prediction intervals</td></tr>
+    <tr><td>Study types (survey / observational / experimental)</td><td>Ch 1</td><td><b>Ch 8</b> the entire causation chapter</td></tr>
+  </table></div></div>
+
+  <hr>
+
+  <h3>Chapter 1 — describing data (the pieces that resurface)</h3>
+  <div class="card formula"><span class="tag">Centre &amp; spread</span>
+  $$\bar y=\frac1n\sum y_i,\qquad s^2=\frac{1}{n-1}\sum(y_i-\bar y)^2=\frac{1}{n-1}\Big(\sum y_i^2-n\bar y^2\Big),\qquad s=\sqrt{s^2}.$$
+  <b>$\bar y$</b> = sample mean (centre); <b>$s^2$</b> = sample variance, divisor $n-1$; <b>$s$</b> = standard deviation (same units as the data).</div>
+  <div class="callout pitfall"><span class="tag">The divisor trap that follows you all term</span> The <em>descriptive</em> $s^2$ divides by $n-1$; the <em>MLE</em> of $\sigma^2$ (Ch 2) divides by $n$; regression's $s_e^2$ (Ch 6) divides by $n-2$. Same idea (average squared deviation), different degrees of freedom — always check which one the question wants.</div>
+  <div class="card formula"><span class="tag">★ The three sums — memorise these, Ch 6 lives on them</span>
+  $$S_{xx}=\sum(x_i-\bar x)^2,\quad S_{yy}=\sum(y_i-\bar y)^2,\quad S_{xy}=\sum(x_i-\bar x)(y_i-\bar y).$$
+  Sample correlation $\ r=\dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\in[-1,1]$ measures <b>linear</b> strength only. ($r=0$ means no line, not "unrelated"; correlation is not causation — that's Ch 8.)</div>
+  <div class="card formula"><span class="tag">Quantiles &amp; the five-number summary</span>
+  Position $m=(n+1)p$; if whole, $q(p)=y_{(m)}$, else interpolate between neighbours. Five-number summary $=(y_{(1)},q(0.25),q(0.5),q(0.75),y_{(n)})$; $\text{IQR}=q(0.75)-q(0.25)$.</div>
+
+  <h3>Chapter 2 — likelihood &amp; MLE (the engine of the whole course)</h3>
+  <div class="card formula"><span class="tag">The core objects</span>
+  $$L(\theta)=\prod_{i=1}^n f(y_i;\theta)\ \text{(data fixed, }\theta\text{ varies)},\qquad \ell(\theta)=\ln L(\theta),\qquad R(\theta)=\frac{L(\theta)}{L(\hat\theta)}\in(0,1].$$
+  <b>MLE</b> $\hat\theta=\arg\max_\theta L(\theta)$ — the parameter value making your observed data most probable.</div>
+  <div class="card formula"><span class="tag">Recipe for $\hat\theta$</span>
+  <ol class="steps" style="margin:.3rem 0">
+    <li>Write $L(\theta)=\prod f(y_i;\theta)$.</li>
+    <li>Take logs: $\ell(\theta)=\sum\ln f(y_i;\theta)$ (drop constants free of $\theta$).</li>
+    <li>Solve $\ell'(\theta)=0$ for $\theta$.</li>
+    <li>Confirm a max ($\ell''(\hat\theta)\lt0$). <em>Boundary case (Uniform): reason from the shape, not $\ell'=0$.</em></li>
+  </ol></div>
+  <div class="callout intuition"><span class="tag">Reading $R(\theta)$ — you need this instinct for Ch 5 &amp; 7</span> $R(\theta_0)=0.1$ means "the data are $10\%$ as likely under $\theta_0$ as under the best guess $\hat\theta$." High $R$ ⇒ believable; low $R$ ⇒ doubtful. Ch 5's test statistic $\Lambda=-2\ln R$ and Ch 7's $\lambda=2\sum y\ln(y/e)$ are just this comparison turned into a p-value.</div>
+  <div class="card formula"><span class="tag">The MLE table (know these cold)</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Model</th><th>MLE</th></tr>
+    <tr><td>Binomial$(m,\theta)$</td><td>$\hat\theta=y/m=\bar y/m$</td></tr>
+    <tr><td>Poisson$(\theta)$ · Exponential$(\theta)$</td><td>$\hat\theta=\bar y$</td></tr>
+    <tr><td>Gaussian $G(\mu,\sigma)$</td><td>$\hat\mu=\bar y,\ \ \hat\sigma=\sqrt{\tfrac1n\sum(y_i-\bar y)^2}$ (divisor $n$!)</td></tr>
+    <tr><td>Uniform$(0,\theta)$</td><td>$\hat\theta=y_{(n)}=\max y_i$</td></tr>
+    <tr><td>Multinomial ($k$ cells)</td><td>$\hat\theta_j=y_j/n$</td></tr>
+  </table></div>
+  <b>Invariance:</b> MLE of $g(\theta)$ is $g(\hat\theta)$. &nbsp;<b>Combine independent studies:</b> $L=L_1L_2$ (multiply likelihoods, pool the data).</div>
+
+  <h3>Chapter 4 — sampling distributions &amp; intervals (the inference toolkit)</h3>
+  <div class="callout intuition"><span class="tag">The one idea under all of it</span> Your estimate $\hat\theta$ is a lucky draw that wobbles from sample to sample. Describe the wobble (sampling distribution), then report an honest <b>interval</b> built from a <b>pivotal quantity</b> whose distribution you know. Ch 5 reuses the exact same pivotals to test claims.</div>
+  <div class="card formula"><span class="tag">Sampling distribution &amp; CLT</span>
+  $$\bar Y\sim G\!\left(\mu,\tfrac{\sigma}{\sqrt n}\right)\ \text{(Gaussian data)};\qquad \frac{\sqrt n(\bar Y-\mu)}{\sigma}\approx G(0,1)\ \text{for large }n\ \text{(CLT, almost any data)}.$$
+  Spread shrinks like $1/\sqrt n$: to halve the wobble you need $4\times$ the data.</div>
+  <div class="card formula"><span class="tag">Pivotal quantities → the master interval table</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Estimating…</th><th>Pivotal</th><th>Interval</th></tr>
+    <tr><td>$\mu$, $\sigma$ known</td><td>$\frac{\bar Y-\mu}{\sigma/\sqrt n}\sim G(0,1)$</td><td>$\bar y\pm 1.96\,\sigma/\sqrt n$ (95%)</td></tr>
+    <tr><td>$\mu$, $\sigma$ unknown <em>(the usual case)</em></td><td>$\frac{\bar Y-\mu}{S/\sqrt n}\sim t(n-1)$</td><td>$\bar y\pm a\,s/\sqrt n$, $a=t_{n-1}$</td></tr>
+    <tr><td>$\sigma$ or $\sigma^2$</td><td>$\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$</td><td>asymmetric cut-offs (two $\chi^2$ values)</td></tr>
+    <tr><td>a future observation</td><td>$\frac{Y-\bar Y}{S\sqrt{1+1/n}}\sim t(n-1)$</td><td>$\bar y\pm a\,s\sqrt{1+\tfrac1n}$ (wider)</td></tr>
+  </table></div></div>
+  <div class="callout intuition"><span class="tag">The two new distributions in one line each</span> <b>$t(k)$:</b> symmetric bell, fatter tails than normal, $\to G(0,1)$ as $k\to\infty$ — use it for a <b>mean when $\sigma$ is unknown</b>. <b>$\chi^2(k)$:</b> lopsided, lives on $[0,\infty)$, mean $k$ — use it for a <b>variance</b>, and (Ch 5/7) for likelihood-ratio and goodness-of-fit statistics.</div>
+  <div class="callout pitfall"><span class="tag">The confidence-interval sentence that's always on the exam</span> "95% confident" describes the <b>recipe</b> (95% of such intervals trap the truth), <em>not</em> a probability about your one computed interval — once the numbers are in, $\theta$ is either inside or not. This exact logic becomes the <b>CI $\leftrightarrow$ test duality</b> in Ch 5: $\theta_0$ outside the 95% CI $\iff$ its test has $p\lt0.05$.</div>
+
+  <div class="remember"><span class="tag">★ If you review only 8 things before Ch 5–8</span>
+  <ul>
+    <li>$s^2$ divides by $n-1$; the MLE $\hat\sigma^2$ by $n$; regression $s_e^2$ by $n-2$. Know which is which.</li>
+    <li>$S_{xx}=\sum(x-\bar x)^2$, $S_{xy}=\sum(x-\bar x)(y-\bar y)$, $S_{yy}=\sum(y-\bar y)^2$ — all of Ch 6 is built from these.</li>
+    <li>MLE recipe: $L\to\ell\to\ell'=0\to$ check max. And the MLE table ($\bar y$ for Poisson/Exp/Gaussian-mean; $y/m$ Binomial).</li>
+    <li>Relative likelihood $R(\theta)=L(\theta)/L(\hat\theta)$ — the seed of every likelihood-ratio test in Ch 5 &amp; 7.</li>
+    <li>Pivotal quantity $\frac{\bar Y-\mu}{S/\sqrt n}\sim t(n-1)$ — reused verbatim for Ch 5 tests and (as $t(n-2)$) Ch 6.</li>
+    <li>$t$ = mean with unknown $\sigma$ (symmetric, heavy tails); $\chi^2$ = variance / goodness of fit (lopsided, $[0,\infty)$).</li>
+    <li>CLT: for large $n$, $\bar Y\approx$ Gaussian whatever the data — the permission slip for proportions, counts, etc.</li>
+    <li>"95% confident" = a statement about the method, not your one interval ⇒ becomes the CI$\leftrightarrow$test link in Ch 5.</li>
+  </ul></div>
+
+  <p style="color:var(--fg-soft)">Everything here is covered in full in the <b>Ch 1</b>, <b>Ch 2</b> and <b>Ch 4</b> tabs — jump back any time a line doesn't click. Otherwise, you're ready for <b>Ch 5 · Testing</b>.</p>
 </section>
 
 <!-- ============================ CHAPTER 5 ============================ -->

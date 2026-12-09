@@ -171,6 +171,7 @@ window.MathJax={
       <button data-p="ch6">Ch 6 · Regression</button>
       <button data-p="ch7">Ch 7 · Goodness of Fit</button>
       <button data-p="ch8">Ch 8 · Causation</button>
+      <button data-p="playbook">★ Exam Playbook</button>
       <button data-p="sheet">Formula Sheet</button>
       <button data-p="decode">Decode Sheet</button>
       <button data-p="rcode">R Toolkit</button>
@@ -1546,6 +1547,131 @@ window.MathJax={
   <div id="quiz-ch8"></div>
   <h3>Practice problems — Chapter 8</h3>
   <div id="prac-ch8"></div>
+</section>
+
+<!-- ============================ EXAM PLAYBOOK ============================ -->
+<section class="panel" id="playbook">
+  <span class="pill">EXAM PLAYBOOK</span>
+  <h1 style="margin:.3rem 0">Problem Types &amp; How to Attack Them</h1>
+  <p class="lead">This isn't more drills — it's a field guide to <b>every kind of question</b> that can be asked, section by section, and the <b>technique</b> that cracks each one. On a cumulative exam the real skill is <b>recognising which type a question is</b>, then reaching for the matching move. Read a question, name its type here, apply the attack.</p>
+
+  <div class="callout intuition"><span class="tag">How to study (difficulty &amp; where the marks hide)</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Chapter</th><th>Conceptual?</th><th>Mechanical?</th><th>Where you win/lose marks</th></tr>
+    <tr><td>5 Testing</td><td>🟡 big mental shift</td><td>🟢 easy once logic clicks</td><td>Interpreting the p-value &amp; picking the statistic — <b>nail Ch 5 first</b></td></tr>
+    <tr><td>6 Regression</td><td>🟢 "line + noise"</td><td>🔴 formula-heavy</td><td>Choosing the right interval/df and reading residuals — <b>drill + concept</b></td></tr>
+    <tr><td>7 Goodness of fit</td><td>🟢 low</td><td>🟢 recipe</td><td><b>Degrees of freedom</b> &amp; where expected counts come from</td></tr>
+    <tr><td>8 Causation</td><td>🟢 easy to grasp</td><td>— none</td><td><b>Precise wording</b>; all theory, no formulas — easy marks if exact</td></tr>
+  </table></div>
+  <b>Study order:</b> Ch 5 logic → Ch 7 (reuses it, almost free) → Ch 6 (grind interval/df selection) → Ch 8 (conceptual review). Pre-midterm (Ch 1/2/4) is a refresher — see the Recap tab.</div>
+
+  <h3>The 5 universal moves (do these on every single question)</h3>
+  <div class="card"><ol class="steps">
+    <li><b>Name the model / distribution.</b> Gaussian? Binomial? Poisson? Multinomial counts? Two variables with a line? This decides every formula that follows.</li>
+    <li><b>Classify the task:</b> estimate a value (point/MLE), give a <b>range</b> (interval), or judge a <b>claim</b> (test)? Prediction of a future value is its own category.</li>
+    <li><b>Pick the tool:</b> the right pivotal ($z$, $t$, $\chi^2$) or the right statistic (standardised distance, $-2\ln R$, $\sum(y-e)^2/e$).</li>
+    <li><b>Count degrees of freedom</b> deliberately — $n-1$, $n-2$, $n_1{+}n_2{-}2$, $k-1-p$, $(a-1)(b-1)$. This is the single most common silent mistake.</li>
+    <li><b>Answer in words:</b> for a test give the <b>strength of evidence</b>; for an interval give a sentence ("95% confident the true … is between …"). Bare numbers lose marks.</li>
+  </ol></div>
+
+  <hr>
+  <h3>Ch 1 — Describing data <span style="font-size:.9rem;color:var(--fg-soft)">(refresher)</span></h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Question type</th><th>Technique to attack it</th></tr>
+    <tr><td>Compute centre/spread, five-number summary</td><td><b>Sort the data first.</b> Mean uses every value (outlier-sensitive); median only the middle. Watch the $n-1$ in $s^2$.</td></tr>
+    <tr><td>Read a boxplot / histogram; spot skew</td><td>Rule: mean $\gt$ median ⇒ right-skew. Outliers = beyond $q_{.25}-1.5\,\text{IQR}$ or $q_{.75}+1.5\,\text{IQR}$.</td></tr>
+    <tr><td>Interpret correlation $r$</td><td>$r$ measures <b>linear</b> strength only, in $[-1,1]$. $r=0$ ≠ unrelated (could be a perfect U). Never claim cause.</td></tr>
+    <tr><td>Relative risk / two-way counts</td><td>Ratio of two proportions; state "group A is ×.xx as likely."</td></tr>
+    <tr><td>Classify variate / study type</td><td>Continuous/discrete/nominal/ordinal; survey vs observational vs experimental (feeds Ch 8).</td></tr>
+  </table></div>
+
+  <h3>Ch 2 — Likelihood &amp; MLE <span style="font-size:.9rem;color:var(--fg-soft)">(refresher)</span></h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Question type</th><th>Technique to attack it</th></tr>
+    <tr><td>Derive an MLE from scratch</td><td>The recipe: $L\to\ell=\ln L\to$ solve $\ell'(\theta)=0\to$ confirm max ($\ell''\lt0$). Drop constants free of $\theta$.</td></tr>
+    <tr><td>MLE for a standard model</td><td>Recall the table ($\bar y$ for Poisson/Exp/Gaussian-mean; $y/m$ Binomial; $y_{(n)}$ Uniform). Don't re-derive under time pressure.</td></tr>
+    <tr><td>MLE of a <b>function</b> of $\theta$ (e.g. $P(Y=0)$)</td><td><b>Invariance:</b> MLE of $g(\theta)=g(\hat\theta)$. Just plug $\hat\theta$ in — no new calculus.</td></tr>
+    <tr><td>Boundary model (Uniform$(0,\theta)$)</td><td>$\ell'=0$ fails; reason from the shape ⇒ $\hat\theta=\max y_i$.</td></tr>
+    <tr><td>Combine two studies; read $R(\theta)$</td><td>Multiply likelihoods / pool data. $R(\theta_0)=0.1$ ⇒ "data $10\times$ more likely at $\hat\theta$."</td></tr>
+    <tr><td>Model-checking (QQ-plot, obs vs exp)</td><td>Points on a line ⇒ Gaussian ok; S-shape ⇒ kurtosis, bend ⇒ skew. Say "reasonable to assume," never "the data are."</td></tr>
+  </table></div>
+
+  <h3>Ch 4 — Intervals &amp; sampling distributions <span style="font-size:.9rem;color:var(--fg-soft)">(refresher)</span></h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Question type</th><th>Technique to attack it</th></tr>
+    <tr><td>Build a CI for a mean</td><td>$\sigma$ known ⇒ $z$ ($\bar y\pm1.96\sigma/\sqrt n$); $\sigma$ unknown ⇒ $t(n-1)$ with $s$. The usual case is $t$.</td></tr>
+    <tr><td>CI for a variance / SD</td><td>Use $\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$; <b>asymmetric</b>, so two different table values.</td></tr>
+    <tr><td>Predict one future observation</td><td>Prediction interval: extra $\sqrt{1+1/n}$ — wider than a CI, never shrinks to a point.</td></tr>
+    <tr><td>Proportion / rate, large $n$</td><td>CLT normal approximation; $\hat\theta\pm a\sqrt{\widehat{\text{var}}}$.</td></tr>
+    <tr><td>Sample-size "how many for half-width $d$?"</td><td>Invert the half-width: $n\ge(1.96\sigma/d)^2$; proportion worst case $n\ge(1.96/2d)^2$.</td></tr>
+    <tr><td>Using the provided formula sheet</td><td>The sheet's $p$ <b>is</b> the confidence level — its $z_p$ already includes the $(1+p)/2$ split (so $p=0.95\Rightarrow1.96$). Don't convert twice. (See Decode tab.)</td></tr>
+  </table></div>
+
+  <hr>
+  <h3 style="color:var(--accent)">Ch 5 — Hypothesis testing <span style="font-size:.9rem;color:var(--fg-soft)">(exam focus)</span></h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Question type</th><th>Recognise it by…</th><th>Technique to attack it</th></tr>
+    <tr><td>Test a <b>mean</b> $H_0:\mu=\mu_0$</td><td>"is the mean equal to / more than…"</td><td>Standardised distance $\frac{|\bar y-\mu_0|}{s/\sqrt n}$; $z$ if $\sigma$ known else $t(n-1)$; two-sided $p=2P(T\ge d)$.</td></tr>
+    <tr><td>Test a <b>standard deviation</b> $H_0:\sigma=\sigma_0$</td><td>claim about spread/variance</td><td>$U=\frac{(n-1)s^2}{\sigma_0^2}\sim\chi^2(n-1)$; asymmetric ⇒ $p=\min(2P(U\ge u),2P(U\le u))$.</td></tr>
+    <tr><td><b>Likelihood-ratio test</b>, one parameter</td><td>proportion / Poisson rate, no tidy pivot</td><td>Find $\hat\theta$; $\lambda=-2\ln R(\theta_0)\sim\chi^2(1)$; $p=2[1-P(Z\le\sqrt\lambda)]$.</td></tr>
+    <tr><td>Compare <b>two</b> rates/means (LRT)</td><td>"do the two groups differ?"</td><td>Maximise free ($\hat\theta$) &amp; under $H_0$ ($\hat\theta_0$); $\lambda=2[\ell(\hat\theta)-\ell(\hat\theta_0)]\sim\chi^2(k-p)$.</td></tr>
+    <tr><td>CI ↔ test duality</td><td>"is $\theta_0$ plausible / inside the CI?"</td><td>$\theta_0$ outside the 95% CI $\iff p\lt0.05$. Answer without a new computation.</td></tr>
+    <tr><td>Interpret a p-value (words)</td><td>"what do you conclude?"</td><td>Map to the strength table; write "…evidence against $H_0$." Pair with a CI to judge effect size.</td></tr>
+  </table></div>
+  <div class="callout pitfall"><span class="tag">Ch 5 traps that cost marks</span> One- vs two-sided (match $H_A$; two-sided doubles the tail) · the p-value is not $P(H_0$ true$)$ and a big $p$ never "proves" $H_0$ · state the <b>strength</b>, don't just say "reject" · the $\chi^2(1)$ is exact only for Gaussian known-$\sigma$, approximate elsewhere.</div>
+
+  <h3 style="color:var(--accent)">Ch 6 — Regression <span style="font-size:.9rem;color:var(--fg-soft)">(exam focus)</span></h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Question type</th><th>Recognise it by…</th><th>Technique to attack it</th></tr>
+    <tr><td>Fit the line</td><td>given paired $(x,y)$ data / the sums</td><td>$\hat\beta=S_{xy}/S_{xx}$, $\hat\alpha=\bar y-\hat\beta\bar x$. Line passes through $(\bar x,\bar y)$.</td></tr>
+    <tr><td>"Is there a relationship?" $H_0:\beta=0$</td><td>"significant / any linear relationship"</td><td>$d=\frac{|\hat\beta|}{s_e/\sqrt{S_{xx}}}\sim t(n-2)$; small $p$ ⇒ real relationship.</td></tr>
+    <tr><td>CI for the slope</td><td>"interval for $\beta$"</td><td>$\hat\beta\pm a\,s_e/\sqrt{S_{xx}}$, $a=t_{n-2}$.</td></tr>
+    <tr><td><b>Mean response</b> vs <b>prediction</b> at $x_0$</td><td>"average $y$ at $x_0$" vs "a new individual"</td><td>Recognise which! Prediction adds the $+1$ under the root ⇒ wider. Both narrowest at $\bar x$.</td></tr>
+    <tr><td>Residual-plot reading</td><td>given a plot, "comment on the model"</td><td>Pattern → broken assumption: arch ⇒ non-linear; fan ⇒ non-constant variance; curved QQ ⇒ non-Gaussian.</td></tr>
+    <tr><td>Compare two group means</td><td>two separate samples</td><td>Pool: $s_p^2$, then $t(n_1+n_2-2)$ for CI/test of $\mu_1-\mu_2$.</td></tr>
+    <tr><td>Paired / before–after</td><td>two numbers on the <b>same</b> unit</td><td>Take differences $d_i$, run a one-sample $t(n-1)$ on them. Don't treat as independent.</td></tr>
+    <tr><td>Read <code>lm()</code> output</td><td>R table given</td><td>x-row Estimate $=\hat\beta$; Std.Error $=s_e/\sqrt{S_{xx}}$; Pr(&gt;|t|) = p for $\beta=0$; Residual SE $=s_e$ on $n-2$ df.</td></tr>
+  </table></div>
+  <div class="callout pitfall"><span class="tag">Ch 6 traps</span> Use $t(n-2)$ not $t(n-1)$ · mean-response CI ≠ prediction interval · paired ≠ independent · never extrapolate beyond the data range · always interpret the slope in context.</div>
+
+  <h3 style="color:var(--accent)">Ch 7 — Goodness of fit <span style="font-size:.9rem;color:var(--fg-soft)">(exam focus)</span></h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Question type</th><th>Recognise it by…</th><th>Technique to attack it</th></tr>
+    <tr><td>Fit a <b>fully-specified</b> distribution</td><td>"is the die fair / are categories equally likely?"</td><td>$e_j=n\cdot p_j$ from $H_0$; statistic $\sum\frac{(y-e)^2}{e}$ or $2\sum y\ln\frac ye$; <b>df $=k-1$</b> (nothing estimated).</td></tr>
+    <tr><td>Fit a distribution, <b>estimate</b> its parameter</td><td>"does a Poisson/Exponential fit?"</td><td>Estimate $\hat\theta=\bar y$ first, build $e_j$ from it; <b>df $=k-2$</b>. Combine cells so every $e\ge5$, then recount $k$.</td></tr>
+    <tr><td>Two-way table <b>independence</b></td><td>each unit cross-classified by two things</td><td>$e_{ij}=\frac{r_i c_j}{n}$ (from independence); <b>df $=(a-1)(b-1)$</b>.</td></tr>
+    <tr><td>Homogeneity across groups</td><td>fixed group sizes, "same distribution?"</td><td>Same expected counts, same test as independence.</td></tr>
+    <tr><td>Read R <code>chisq.test</code> output</td><td>R given</td><td>Pull statistic + df; $p=$ <code>1-pchisq(stat,df)</code>; large stat ⇒ small $p$ ⇒ reject.</td></tr>
+  </table></div>
+  <div class="callout pitfall"><span class="tag">Ch 7 traps</span> Degrees of freedom $=k-1-p$ (count $p$ = parameters you estimated) · expected counts come from $H_0$, not the data's own proportions · every expected count $\ge5$ (combine first) · $\log=\ln$.</div>
+
+  <h3 style="color:var(--accent)">Ch 8 — Causation <span style="font-size:.9rem;color:var(--fg-soft)">(exam focus — all wording)</span></h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Question type</th><th>Technique to attack it</th></tr>
+    <tr><td>"Can we conclude $x$ causes $y$?" / critique a study</td><td>Identify the design first: <b>observational</b> ⇒ association only, name a plausible <b>confounder</b>; <b>randomized experiment</b> ⇒ cause is defensible. Also rule out reverse causation.</td></tr>
+    <tr><td>"Why does randomization let us claim causation?"</td><td>State it precisely: it <b>balances all confounders</b> (even unmeasured) across groups, so the only systematic difference is the treatment ⇒ any outcome gap is caused by it.</td></tr>
+    <tr><td>Simpson's-paradox scenario</td><td>A pooled trend reverses within subgroups ⇒ find the <b>lurking subgroup variable</b> tied to both; conclude the pooled result is misleading.</td></tr>
+    <tr><td>"Adherers did better" (clofibrate-style)</td><td>Spot the <b>self-selected</b> comparison: adherence isn't randomized, so it's confounded (same effect appears in the placebo arm). Randomization is lost.</td></tr>
+    <tr><td>Define / distinguish terms</td><td>Experimental (assigns $x$) vs observational (observes $x$); placebo &amp; double-blind remove expectation bias. Be exact with the words.</td></tr>
+  </table></div>
+  <div class="callout pitfall"><span class="tag">Ch 8 traps</span> Never claim causation from an observational study · "associated" ≠ "causes" · vague answers lose marks — name the specific confounder and the mechanism.</div>
+
+  <hr>
+  <h3>The R question (one or two on the final)</h3>
+  <div class="card"><span class="tag">Technique</span> You won't write code — you'll be <b>handed R output and asked to use it</b>. The move: (1) identify what was run (a $t$-test? a regression <code>lm()</code>? a <code>chisq.test</code>?); (2) locate the <b>estimate</b>, its <b>standard error</b>, the <b>statistic</b>, the <b>df</b>, and the <b>p-value</b> in the printout; (3) answer the asked question (build the CI as estimate $\pm a\cdot$SE, or read the $p$ and state the strength of evidence). The R Toolkit tab drills reading each printout.</div>
+
+  <div class="remember"><span class="tag">★ Exam-day recognition checklist</span>
+  <ul>
+    <li><b>Counts in categories?</b> → Ch 7 goodness of fit ($\chi^2$, df $=k-1-p$).</li>
+    <li><b>Two variables, a line/scatter?</b> → Ch 6 regression ($t(n-2)$; mean vs prediction).</li>
+    <li><b>A claim about one/two means or a rate?</b> → Ch 5 test (pick $z$/$t$/LRT; strength table).</li>
+    <li><b>"Does X cause Y / is this study valid?"</b> → Ch 8 (design + confounder, precise words).</li>
+    <li><b>"Which values are believable / give a range?"</b> → Ch 4 interval (which pivotal?).</li>
+    <li><b>"Best estimate of $\theta$?"</b> → Ch 2 MLE (recipe or table; invariance for functions).</li>
+    <li><b>Always:</b> name the model → classify the task → pick the tool → count df → answer in words.</li>
+  </ul></div>
+
+  <p style="color:var(--fg-soft)">Every technique here is worked in full in its chapter tab and drilled in the practice problems. This tab is the <b>map</b>; the chapters are the <b>terrain</b>.</p>
 </section>
 
 <!-- ============================ FORMULA SHEET ============================ -->

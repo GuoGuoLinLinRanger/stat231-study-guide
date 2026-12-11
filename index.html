@@ -145,6 +145,15 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .kbd{font-family:var(--font-mono);font-size:.8em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:.05em .4em;background:var(--surface-2)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+/* workbook your-turn reveal */
+details.yt{margin-top:.7rem;border:1px dashed var(--accent);border-radius:9px;background:var(--surface-2)}
+details.yt>summary{cursor:pointer;list-style:none;padding:.5rem .85rem;color:var(--accent);font-weight:600;font-size:.9rem;font-family:var(--font-body)}
+details.yt>summary::-webkit-details-marker{display:none}
+details.yt>summary::before{content:"\25B8  "}
+details.yt[open]>summary::before{content:"\25BE  "}
+.yt-body{padding:.2rem .95rem .9rem;border-top:1px solid var(--line);margin-top:.1rem}
+.wb h2{margin-top:2.4rem;padding-bottom:.3rem;border-bottom:2px solid var(--line)}
+.wb h3{margin-top:1.8rem;color:var(--accent)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -172,6 +181,8 @@ window.MathJax={
       <button data-p="ch7">Ch 7 · Goodness of Fit</button>
       <button data-p="ch8">Ch 8 · Causation</button>
       <button data-p="playbook">★ Exam Playbook</button>
+      <button data-p="workbook">★ Workbook · Drill</button>
+      <button data-p="final">★ Practice Final</button>
       <button data-p="sheet">Formula Sheet</button>
       <button data-p="decode">Decode Sheet</button>
       <button data-p="rcode">R Toolkit</button>
@@ -1096,7 +1107,7 @@ window.MathJax={
   Because $\chi^2$ is <b>asymmetric</b>, compute both tails and double the smaller:
   $$p=\min\big(2P(U\ge u),\ 2P(U\le u)\big).$$</div>
   <div class="callout example"><span class="tag">Worked example — test for $\sigma$ ($\chi^2$)</span>
-  $n=15$, $s^2=0.002347$, test $H_0:\sigma=0.008$. $u=\dfrac{14(0.002347)}{0.008^2}=36.67$. Here $u$ is large, so $p=2P(U\ge36.67)=0.0017$, $U\sim\chi^2(14)$ — <b>strong evidence</b> that $\sigma\gt0.008$.</div>
+  $n=16$, $s^2=18$, test $H_0:\sigma=3$ (so $\sigma_0^2=9$). $u=\dfrac{15(18)}{9}=30$, with $U\sim\chi^2(15)$. Since $u=30$ falls in the upper tail (mean is $15$), $p=2P(U\ge30)=0.024$ — <b>evidence against $H_0$</b> ($\sigma\neq3$).</div>
   <div class="callout intuition"><span class="tag">Testing ↔ confidence intervals (same pivotal)</span>
   A value $\theta_0$ lies <b>inside</b> the $100q\%$ CI $\iff$ the test of $H_0:\theta=\theta_0$ has $p\ge 1-q$. So the endpoints of a 95% CI are exactly the $\theta_0$ with $p=0.05$. Quick test: <b>if $\theta_0$ is outside your 95% CI, then $p\lt0.05$.</b></div>
 
@@ -1672,6 +1683,254 @@ window.MathJax={
   </ul></div>
 
   <p style="color:var(--fg-soft)">Every technique here is worked in full in its chapter tab and drilled in the practice problems. This tab is the <b>map</b>; the chapters are the <b>terrain</b>.</p>
+</section>
+
+<!-- ============================ WORKBOOK ============================ -->
+<section class="panel wb" id="workbook">
+  <span class="pill">WORK IT YOURSELF</span>
+  <h1 style="margin:.3rem 0">Workbook — Theory → Worked → Your Turn</h1>
+  <p class="lead">For every technique: the idea in plain terms, one example <b>done for you</b> step by step, then a <b>different</b> problem for you to solve. Same method, new numbers.</p>
+  <div class="callout intuition"><span class="tag">How to use this</span>Read the theory. Study the worked example line by line. Then cover the solution and do <b>Your turn</b> by hand on paper. Only open the reveal to check. If your method was right but numbers differ, redo the arithmetic; if your method differed, reread the theory above it. That gap is exactly what the exam tests.</div>
+
+  <h2>Foundations warm-up (Ch 2 &amp; 4 — reused all through Ch 5–8)</h2>
+
+  <h3>F1 · Find a maximum-likelihood estimate (MLE)</h3>
+  <div class="card"><span class="tag">Theory</span>A model says the data came from a family $f(y;\theta)$ with one unknown $\theta$. The MLE $\hat\theta$ is the value making the observed data most probable. <b>Recipe (works for every distribution):</b> (1) write the likelihood $L(\theta)=\prod_{i=1}^n f(y_i;\theta)$; (2) take logs $\ell(\theta)=\ln L(\theta)$ — turns the product into a sum and drops constants; (3) solve $\ell'(\theta)=0$ for $\hat\theta$; (4) confirm a maximum ($\ell''(\hat\theta)\lt0$). Only the algebra of $f$ changes.</div>
+  <div class="callout example"><span class="tag">Worked example — Poisson</span>Counts on $n=5$ days: $2,0,3,1,4$ (so $\sum y_i=10$), model $Y_i\sim$ Poisson$(\theta)$ with $f(y;\theta)=\dfrac{\theta^{y}e^{-\theta}}{y!}$.<br>
+  $\ell(\theta)=\sum\!\big(y_i\ln\theta-\theta-\ln y_i!\big)=(\textstyle\sum y_i)\ln\theta-n\theta+\text{const}$.<br>
+  $\ell'(\theta)=\dfrac{\sum y_i}{\theta}-n=0\ \Rightarrow\ \hat\theta=\dfrac{\sum y_i}{n}=\dfrac{10}{5}=2.$ &nbsp;($\ell''=-\sum y_i/\theta^2\lt0$ ✓.) So $\hat\theta=\bar y=2$.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>Waiting times (hours) for $n=4$ buses: $3,1,4,2$ (so $\sum y_i=10$). Model $Y_i\sim$ Exponential with mean $\theta$: $f(y;\theta)=\dfrac1\theta e^{-y/\theta}$, $y\gt0$. Find the MLE $\hat\theta$.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">$\ell(\theta)=\sum\!\big(-\ln\theta-y_i/\theta\big)=-n\ln\theta-\dfrac{\sum y_i}{\theta}$. Then $\ell'(\theta)=-\dfrac n\theta+\dfrac{\sum y_i}{\theta^2}=0\Rightarrow\theta=\dfrac{\sum y_i}{n}$. So $\hat\theta=\bar y=\dfrac{10}{4}=\mathbf{2.5}$ hours. Different density, identical four steps — and again the MLE turns out to be the sample mean.</div></details></div>
+
+  <h3>F2 · Build a confidence interval (mean, $\sigma$ unknown)</h3>
+  <div class="card"><span class="tag">Theory</span>A CI is a range of believable values for a parameter, built from a <b>pivotal quantity</b> whose distribution we know. For a Normal mean $\mu$ with $\sigma$ unknown (the usual case) the pivotal is $\dfrac{\bar Y-\mu}{S/\sqrt n}\sim t(n-1)$, giving the $100q\%$ interval $\bar y\pm a\,\dfrac{s}{\sqrt n}$, where $a$ is the $t(n-1)$ value with area $(1+q)/2$ below it (for $q=0.95$, the $0.975$ point). Larger $n$ or smaller $s$ ⇒ narrower; higher confidence ⇒ wider.</div>
+  <div class="callout example"><span class="tag">Worked example</span>$n=16$, $\bar y=50$, $s=8$, want 95%. $a=t_{15,\,0.975}=2.131$. Margin $=2.131\cdot\dfrac{8}{\sqrt{16}}=2.131\cdot2=4.26$. CI $=50\pm4.26=[45.74,\ 54.26]$. Reading: the <i>procedure</i> that made this interval captures the true $\mu$ 95% of the time.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>$n=25$, $\bar y=100$, $s=15$ — give a <b>90%</b> CI. (Watch the quantile: 90% uses the $t_{24,\,0.95}=1.711$ point, not $0.975$.)
+  <details class="yt"><summary>Solution</summary><div class="yt-body">Margin $=1.711\cdot\dfrac{15}{\sqrt{25}}=1.711\cdot3=5.13$. CI $=100\pm5.13=[\mathbf{94.87,\ 105.13}]$. A lower confidence level and the one-tail $0.95$ quantile make this <i>narrower</i> than a 95% interval would be.</div></details></div>
+
+  <h2>Chapter 5 — Hypothesis Testing</h2>
+
+  <h3>5a · Test a mean ($\sigma$ unknown → $t$)</h3>
+  <div class="card"><span class="tag">Theory</span>Is the data consistent with a claimed $\mu_0$? Measure the discrepancy $d=\dfrac{|\bar y-\mu_0|}{s/\sqrt n}$ — how many standard errors $\bar y$ sits from the claim. Under $H_0$ this is $t(n-1)$, and the two-sided p-value is $p=2P(T\ge d)$ = chance of a gap this big if $H_0$ were true. Small $p$ ⇒ evidence against $H_0$. <b>Strength:</b> $p\gt.10$ none · $.05$–$.10$ weak · $.01$–$.05$ evidence · $\le.01$ strong.</div>
+  <div class="callout example"><span class="tag">Worked example</span>A filler should average $\mu_0=1$ kg. Sample $n=10$: $\bar y=0.9810$, $s=0.0170$. $d=\dfrac{|0.9810-1|}{0.0170/\sqrt{10}}=\dfrac{0.0190}{0.005376}=3.53$. With $t(9)$, $p=2P(T\ge3.53)=0.0064$ ⇒ <b>strong evidence</b> the mean is off target.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>A supplier claims rods average $\mu_0=100$ mm. You measure $n=16$ rods: $\bar y=103$, $s=6$. Test $H_0:\mu=100$ and state the strength.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">$d=\dfrac{|103-100|}{6/\sqrt{16}}=\dfrac{3}{1.5}=2.00$. With $t(15)$, $p=2P(T\ge2.00)=\mathbf{0.064}$ ⇒ <b>weak evidence</b> against $H_0$ — borderline, so you would <i>not</i> firmly conclude the mean differs from 100. Same recipe; a modest gap over few samples lands only at "weak."</div></details></div>
+
+  <h3>5b · Test a variance / standard deviation ($\chi^2$)</h3>
+  <div class="card"><span class="tag">Theory</span>To test a claimed spread $\sigma_0$, use $u=\dfrac{(n-1)s^2}{\sigma_0^2}$, which is $\chi^2(n-1)$ under $H_0$. Because $\chi^2$ is <b>asymmetric</b> (on $[0,\infty)$, mean $n-1$), double the <i>smaller</i> tail: $p=\min\!\big(2P(U\ge u),\,2P(U\le u)\big)$. $u$ far above $n-1$ ⇒ too variable; far below ⇒ suspiciously consistent.</div>
+  <div class="callout example"><span class="tag">Worked example</span>$n=25$, $s^2=30$, test $H_0:\sigma=4$ (so $\sigma_0^2=16$). $u=\dfrac{24\cdot30}{16}=45$, with $\chi^2(24)$ (mean 24). Since $45$ is in the upper tail, $p=2P(U\ge45)=0.012$ ⇒ <b>evidence</b> the true spread exceeds 4.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>A process should have SD $\sigma_0=1$. From $n=14$ parts you get $s^2=2.2$. Test $H_0:\sigma=1$.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">$u=\dfrac{13\cdot2.2}{1^2}=28.6$, with $\chi^2(13)$ (mean 13). Upper tail: $p=2P(U\ge28.6)=\mathbf{0.015}$ ⇒ <b>evidence</b> the process is more variable than claimed. Easy trap: $\sigma_0^2=1^2=1$, so dividing by 1 is simple — just don't forget to square $\sigma_0$.</div></details></div>
+
+  <h3>5c · Likelihood-ratio test, one parameter (a proportion)</h3>
+  <div class="card"><span class="tag">Theory</span>With no neat $z$/$t$ statistic, compare the best-fit model to the one $H_0$ forces. The likelihood ratio is $R(\theta_0)=L(\theta_0)/L(\hat\theta)\in(0,1]$; set $\Lambda=-2\ln R(\theta_0)\approx\chi^2(1)$ for one restricted parameter, so $p\approx2\big[1-P(Z\le\sqrt{\lambda})\big]$. For Binomial$(n,\theta)$ with $y$ successes, $\hat\theta=y/n$ and $\lambda=-2\big[y\ln\tfrac{\theta_0}{\hat\theta}+(n-y)\ln\tfrac{1-\theta_0}{1-\hat\theta}\big]$.</div>
+  <div class="callout example"><span class="tag">Worked example — ESP test</span>$n=200$ trials, $y=110$ hits, $H_0:\theta=0.5$. $\hat\theta=0.55$. $\lambda=-2\big[110\ln\tfrac{0.5}{0.55}+90\ln\tfrac{0.5}{0.45}\big]=2.00$. $p=2\big[1-P(Z\le\sqrt{2.00})\big]=2[1-P(Z\le1.41)]=0.157$ ⇒ <b>no evidence</b> against fair guessing.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>A coin lands heads $y=60$ of $n=100$ tosses. Test $H_0:\theta=0.5$ with the LRT.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">$\hat\theta=0.6$. $\lambda=-2\big[60\ln\tfrac{0.5}{0.6}+40\ln\tfrac{0.5}{0.4}\big]=-2\big[60(-0.1823)+40(0.2231)\big]=-2(-2.01)=4.03$. $p=2\big[1-P(Z\le\sqrt{4.03})\big]=2[1-P(Z\le2.01)]=\mathbf{0.045}$ ⇒ <b>evidence</b> the coin is biased. Same $\lambda$ formula; a bigger departure from $0.5$ gives a smaller $p$.</div></details></div>
+
+  <h3>5d · Compare two rates (multiparameter LRT)</h3>
+  <div class="card"><span class="tag">Theory</span>To test whether two groups share one parameter, fit twice: <b>freely</b> (each its own $\hat\theta$) and <b>restricted</b> (one common $\hat\theta_0$). Then $\lambda=2\big[\ell_{\text{free}}-\ell_{\text{restricted}}\big]\sim\chi^2(k-p)$, where $k-p=$ (free parameters) $-$ (parameters still free under $H_0$). Two Poisson rates ⇒ df $=2-1=1$. For Poisson counts over periods, $\ell(\mu)=(\sum\text{counts})\ln\mu-(\#\text{periods})\,\mu$ (drop constants).</div>
+  <div class="callout example"><span class="tag">Worked example</span>Accidents per month. A: total $240$ over $12$ months ($\hat\mu_A=20$); B: $140$ over $12$ ($\hat\mu_B=11.67$); common $\hat\mu=\tfrac{380}{24}=15.83$. $\lambda=2\big[\ell_A(20)+\ell_B(11.67)-\ell_{\text{all}}(15.83)\big]=26.6$, $\chi^2(1)$ ⇒ $p\approx0$ ⇒ <b>very strong evidence</b> the rates differ.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>Defects per shift. Line 1: total $90$ over $10$ shifts ($\hat\mu_1=9$); Line 2: $60$ over $10$ ($\hat\mu_2=6$). Test $H_0:\mu_1=\mu_2$.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">Common $\hat\mu=\tfrac{150}{20}=7.5$. Using $\ell(\mu)=(\sum\text{counts})\ln\mu-(\#\text{shifts})\mu$: free $=\big(90\ln9-90\big)+\big(60\ln6-60\big)=107.75+47.51=155.26$; restricted $=150\ln7.5-150=152.24$. $\lambda=2(155.26-152.24)=\mathbf{6.04}$, $\chi^2(1)$ ⇒ $p=0.014$ ⇒ <b>evidence</b> the two lines differ. df is $1$: two rates, one common value under $H_0$.</div></details></div>
+
+  <h3>5e · Say what a p-value means (in words)</h3>
+  <div class="card"><span class="tag">Theory</span>A p-value is $P(\text{data this extreme}\mid H_0\text{ true})$ — <b>not</b> the probability $H_0$ is true, and not your chance of being wrong. Small $p$ = evidence <i>against</i> $H_0$; large $p$ = <i>absence of evidence</i>, never proof $H_0$ is true. Always translate to the strength scale and, where you can, pair with a CI — statistical significance ≠ practical importance, and with huge $n$ even trivial effects give small $p$.</div>
+  <div class="callout example"><span class="tag">Worked example</span>"A study reports $p=0.03$." → "There is <b>evidence against</b> $H_0$ (it falls in $.01$–$.05$): data this extreme occur only 3% of the time if $H_0$ holds. It does not prove $H_A$ nor measure the effect's size — report a CI for that."</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>A test on $n=5000$ subjects gives $p=0.27$. Interpret it, and comment on practical significance.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">"$p=0.27\gt0.10$ ⇒ <b>no evidence</b> against $H_0$; the data are quite consistent with it. We cannot conclude $H_0$ is <i>true</i> — only that nothing contradicts it. With $n=5000$, even a tiny real effect would usually produce a small $p$, so a $p$ this large suggests any departure is negligible." Key point: a large $p$ means <i>no evidence</i>, not confirmation.</div></details></div>
+
+  <h2>Chapter 6 — Regression</h2>
+
+  <h3>6a · Fit a line and test for a relationship</h3>
+  <div class="card"><span class="tag">Theory</span>Model $Y_i=\alpha+\beta x_i+R_i$, $R_i\sim G(0,\sigma)$. Least squares (= MLE here) gives $\hat\beta=\dfrac{S_{xy}}{S_{xx}}$, $\hat\alpha=\bar y-\hat\beta\bar x$, and residual spread $s_e=\sqrt{\dfrac{S_{yy}-\hat\beta S_{xy}}{n-2}}$ (divide by $n-2$: two fitted parameters). To test "no linear relationship" $H_0:\beta=0$, use $d=\dfrac{|\hat\beta|}{s_e/\sqrt{S_{xx}}}\sim t(n-2)$.</div>
+  <div class="callout example"><span class="tag">Worked example</span>$n=65$, $S_{xx}=10813.75$, $S_{xy}=6869.46$, $S_{yy}=8665.39$, $\bar x=65.06$, $\bar y=75.38$. $\hat\beta=\dfrac{6869.46}{10813.75}=0.635$; $\hat\alpha=75.38-0.635(65.06)=34.05$; $s_e=\sqrt{\dfrac{8665.39-0.635\cdot6869.46}{63}}=8.26$. Test $\beta=0$: $d=\dfrac{0.635}{8.26/\sqrt{10813.75}}=8.0$, $t(63)$ ⇒ $p\approx0$ ⇒ <b>very strong</b> relationship.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>$n=12$, $S_{xx}=200$, $S_{xy}=150$, $S_{yy}=140$, $\bar x=10$, $\bar y=20$. Fit the line and test $H_0:\beta=0$.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">$\hat\beta=\dfrac{150}{200}=0.75$; $\hat\alpha=20-0.75(10)=12.5$ ⇒ $\hat y=12.5+0.75x$. $s_e=\sqrt{\dfrac{140-0.75\cdot150}{10}}=\sqrt{\dfrac{27.5}{10}}=1.658$. $d=\dfrac{0.75}{1.658/\sqrt{200}}=\dfrac{0.75}{0.1172}=\mathbf{6.40}$, $t(10)$ ⇒ $p\approx0.00008$ ⇒ <b>very strong</b> evidence of a linear relationship. Use $t(n-2)=t(10)$, not $t(11)$.</div></details></div>
+
+  <h3>6b · Mean-response CI vs prediction interval</h3>
+  <div class="card"><span class="tag">Theory</span>At a chosen $x_0$ the fitted value is $\hat\mu(x_0)=\hat\alpha+\hat\beta x_0$. Two different questions:<br>• <b>Average</b> $Y$ at $x_0$ (mean response): margin $a\,s_e\sqrt{\dfrac1n+\dfrac{(x_0-\bar x)^2}{S_{xx}}}$.<br>• <b>One new individual</b> at $x_0$ (prediction): margin $a\,s_e\sqrt{1+\dfrac1n+\dfrac{(x_0-\bar x)^2}{S_{xx}}}$.<br>The extra "$+1$" is that individual's own noise, so a prediction interval is <b>always wider</b> and never shrinks to zero. Both are narrowest at $x_0=\bar x$; $a=t_{n-2,\,0.975}$ for 95%.</div>
+  <div class="callout example"><span class="tag">Worked example</span>The $n=65$ fit ($s_e=8.26$, $\bar x=65.06$, $a=1.998$), at $x_0=50$: $\hat\mu=34.05+0.635(50)=65.81$. Core $=\dfrac1{65}+\dfrac{(50-65.06)^2}{10813.75}=0.0364$. Mean CI $=65.81\pm1.998\cdot8.26\sqrt{0.0364}=[62.67,\ 68.96]$. Prediction $=65.81\pm1.998\cdot8.26\sqrt{1.0364}=[49.01,\ 82.62]$ — far wider.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>Use your line from 6a ($n=12$, $\hat y=12.5+0.75x$, $s_e=1.658$, $\bar x=10$, $S_{xx}=200$, $a=t_{10,\,0.975}=2.228$). At $x_0=15$ give (i) a 95% CI for the mean response and (ii) a 95% prediction interval for one new observation.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">$\hat\mu=12.5+0.75(15)=23.75$. Core $=\dfrac1{12}+\dfrac{(15-10)^2}{200}=0.0833+0.125=0.2083$.<br>(i) Mean CI $=23.75\pm2.228\cdot1.658\sqrt{0.2083}=23.75\pm1.69=[\mathbf{22.06,\ 25.44}]$.<br>(ii) Prediction $=23.75\pm2.228\cdot1.658\sqrt{1.2083}=23.75\pm4.06=[\mathbf{19.69,\ 27.81}]$.<br>The only change is the "$+1$" under the root — and it widens the interval a lot.</div></details></div>
+
+  <h3>6c · Two samples: independent vs paired</h3>
+  <div class="card"><span class="tag">Theory</span>Comparing two group means, the <b>design</b> picks the tool.<br>• <b>Independent</b> samples (two separate groups): pool the spreads $s_p^2=\dfrac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}$, then $d=\dfrac{|\bar y_1-\bar y_2|}{s_p\sqrt{1/n_1+1/n_2}}\sim t(n_1+n_2-2)$.<br>• <b>Paired</b> data (two measurements on the <i>same</i> unit): collapse to differences $d_i=y_{i,1}-y_{i,2}$ and run a one-sample test: $t=\dfrac{\bar d}{s_d/\sqrt n}\sim t(n-1)$, $H_0:\mu_d=0$.<br>Choosing the wrong one is a classic lost-marks trap.</div>
+  <div class="callout example"><span class="tag">Worked example — independent</span>Yields of two machines, $n_1=n_2=12$. $\bar y_1=10.4$, $\sum(y-\bar y)^2=14.08$; $\bar y_2=9.0$, $\sum=38.64$. $s_p=\sqrt{\dfrac{14.08+38.64}{22}}=1.548$. $d=\dfrac{|10.4-9.0|}{1.548\sqrt{1/12+1/12}}=2.22$, $t(22)$ ⇒ $p=0.037$ ⇒ <b>evidence</b> the machines differ.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>8 people's blood pressure is measured <b>before and after</b> a drug. The within-person differences $d_i$ (before − after) have $\bar d=3.5$, $s_d=4.0$. Does the drug change blood pressure? Pick the right test and run it.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">Same people measured twice ⇒ <b>paired</b> ⇒ one-sample $t$ on the differences. $t=\dfrac{3.5}{4.0/\sqrt8}=\dfrac{3.5}{1.414}=\mathbf{2.48}$, $t(7)$, $p=2P(T\ge2.48)=0.043$ ⇒ <b>evidence</b> the drug changes blood pressure. Treating the two columns as independent would give the wrong SE and the wrong df.</div></details></div>
+
+  <h3>6d · Read R's <code>lm()</code> output</h3>
+  <div class="card"><span class="tag">Theory</span>Exam R questions give you <code>summary(lm(y~x))</code> and ask you to <i>read</i> it — never to write code. In the coefficients table: <b>Estimate</b> is $\hat\alpha$ (row <code>(Intercept)</code>) and $\hat\beta$ (row for <code>x</code>); <b>Std. Error</b> is that estimate's SE; <b>t value</b> = Estimate ÷ Std.Error; <b>Pr(&gt;|t|)</b> is the two-sided p-value for that coefficient being $0$. <b>Residual standard error</b> is $s_e$ on $n-2$ df. A slope CI is Estimate $\pm a\cdot$Std.Error with $a=t_{n-2,\,0.975}$.</div>
+  <div class="callout example"><span class="tag">Worked example</span>Output: <code>x</code> → Estimate $0.635$, Std.Error $0.0794$, t $8.00$, Pr(&gt;|t|) $2\mathrm{e}{-}11$; Residual SE $8.26$ on $63$ df. <br>Relationship? Pr $=2\times10^{-11}\ll0.001$ ⇒ very strong evidence $\beta\neq0$. 95% slope CI: $a=t_{63,.975}=1.998$, $0.635\pm1.998(0.0794)=[0.476,\ 0.794]$.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>A regression of weight on height ($n=12$) prints: <code>(Intercept)</code> Estimate $12.5$, Std.Error $2.10$; <code>height</code> Estimate $0.75$, Std.Error $0.117$, t $6.41$, Pr(&gt;|t|) $0.00008$; Residual SE $1.658$ on $10$ df. (a) State the fitted line. (b) Is the slope significant? (c) Give a 95% CI for the slope.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">(a) $\widehat{\text{weight}}=12.5+0.75\,(\text{height})$. (b) Pr $=0.00008\ll0.001$ ⇒ very strong evidence the slope $\neq0$. (c) $a=t_{10,.975}=2.228$; CI $=0.75\pm2.228(0.117)=0.75\pm0.261=[\mathbf{0.489,\ 1.011}]$. Read the numbers straight off the table — don't recompute from raw data.</div></details></div>
+
+  <h2>Chapter 7 — Goodness of Fit</h2>
+
+  <h3>7a · Goodness of fit, fully-specified model</h3>
+  <div class="card"><span class="tag">Theory</span>You have counts $y_j$ in $k$ categories and a model giving probabilities $p_j$, hence expected counts $e_j=n\,p_j$. Test "data fits the model" with Pearson $d=\sum_j\dfrac{(y_j-e_j)^2}{e_j}$ (or the LR form $2\sum y_j\ln\tfrac{y_j}{e_j}$); both $\sim\chi^2(\text{df})$. When the model is <b>fully specified</b> (no parameters estimated), df $=k-1$ (the $-1$ because the counts must sum to $n$). Large $d$ ⇒ poor fit. Keep every $e_j\ge5$.</div>
+  <div class="callout example"><span class="tag">Worked example</span>Is a die fair? $120$ rolls give $18,25,17,23,19,18$; fair ⇒ $e_j=120/6=20$ each. $d=\dfrac{(18-20)^2+(25-20)^2+(17-20)^2+(23-20)^2+(19-20)^2+(18-20)^2}{20}=\dfrac{52}{20}=2.6$. df $=6-1=5$; $p=P(\chi^2_5\ge2.6)=0.76$ ⇒ <b>no evidence</b> the die is unfair.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>A 4-colour spinner is spun $80$ times, landing $14,26,22,18$. Test whether all four colours are equally likely.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">Equal ⇒ $e_j=80/4=20$ each. $d=\dfrac{(14-20)^2+(26-20)^2+(22-20)^2+(18-20)^2}{20}=\dfrac{36+36+4+4}{20}=\dfrac{80}{20}=\mathbf{4.0}$. df $=4-1=3$; $p=P(\chi^2_3\ge4.0)=0.26$ ⇒ <b>no evidence</b> the spinner is unfair. df $=k-1=3$ because no parameter was estimated.</div></details></div>
+
+  <h3>7b · Goodness of fit when you estimate a parameter</h3>
+  <div class="card"><span class="tag">Theory</span>Same statistic — but if you had to <b>estimate</b> $p$ parameters from the data to get the $e_j$ (e.g. fitting a Poisson by $\hat\lambda=\bar y$), df drops by one per estimated parameter: df $=k-1-p$. Each estimated parameter lets the model bend toward the data, "using up" a degree of freedom. Combine any category with $e_j\lt5$ into a neighbour, then recount $k$.</div>
+  <div class="callout example"><span class="tag">Worked example</span>Fit a Poisson to defect counts; $\hat\lambda=\bar y$ was estimated, leaving $k=4$ categories. Observed $30,36,20,14$; fitted Poisson gives expected $30.1,36.1,21.7,12.1$. $d=\dfrac{(30-30.1)^2}{30.1}+\dfrac{(36-36.1)^2}{36.1}+\dfrac{(20-21.7)^2}{21.7}+\dfrac{(14-12.1)^2}{12.1}=0.43$. df $=k-1-p=4-1-1=2$; $p=P(\chi^2_2\ge0.43)=0.81$ ⇒ <b>no evidence</b> against Poisson.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>A Poisson was fitted (one parameter estimated) across $k=5$ categories. Observed $40,30,18,8,4$; expected (from the fit) $38,33,16,9,4$. Compute $d$, the df, and conclude.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">$d=\dfrac{(40-38)^2}{38}+\dfrac{(30-33)^2}{33}+\dfrac{(18-16)^2}{16}+\dfrac{(8-9)^2}{9}+\dfrac{(4-4)^2}{4}=0.105+0.273+0.25+0.111+0=\mathbf{0.74}$. df $=5-1-1=3$ (one parameter estimated); $p=P(\chi^2_3\ge0.74)=0.86$ ⇒ <b>no evidence</b> against the Poisson model. The whole trick is the extra $-1$ for the estimated $\hat\lambda$.</div></details></div>
+
+  <h3>7c · Two-way tables: test of independence</h3>
+  <div class="card"><span class="tag">Theory</span>A contingency table (rows = one variable, columns = another) tests whether the two are <b>independent</b>. Under independence, the expected count in cell $(i,j)$ is $e_{ij}=\dfrac{(\text{row }i\text{ total})(\text{col }j\text{ total})}{n}$ (because independence ⇒ $P(\text{row})P(\text{col})$). Then $d=\sum\dfrac{(y_{ij}-e_{ij})^2}{e_{ij}}\sim\chi^2$ with df $=(a-1)(b-1)$ for an $a\times b$ table. Large $d$ ⇒ the variables are associated.</div>
+  <div class="callout example"><span class="tag">Worked example — 2×2</span>Recovered vs not, by treatment. Drug $40/10$ (row 50), Placebo $30/20$ (row 50); columns $70$ recovered, $30$ not; $n=100$. $e_{11}=\dfrac{50\cdot70}{100}=35$, likewise $15,35,15$. $d=\dfrac{(40-35)^2}{35}+\dfrac{(10-15)^2}{15}+\dfrac{(30-35)^2}{35}+\dfrac{(20-15)^2}{15}=4.76$. df $=(2-1)(2-1)=1$; $p=P(\chi^2_1\ge4.76)=0.029$ ⇒ <b>evidence</b> recovery depends on treatment.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>Preference (A/B/C) by sex. Male: $30,20,10$ (row 60); Female: $20,30,40$ (row 90). Column totals $50,50,50$; $n=150$. Test whether preference and sex are independent.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">$e_{\text{Male},j}=\dfrac{60\cdot50}{150}=20$ in each column; $e_{\text{Female},j}=\dfrac{90\cdot50}{150}=30$. $d=\dfrac{(30-20)^2+(20-20)^2+(10-20)^2}{20}+\dfrac{(20-30)^2+(30-30)^2+(40-30)^2}{30}=\dfrac{200}{20}+\dfrac{200}{30}=10+6.67=\mathbf{16.67}$. df $=(2-1)(3-1)=2$; $p=P(\chi^2_2\ge16.67)=0.0002$ ⇒ <b>very strong evidence</b> preference depends on sex. df $=(a-1)(b-1)$, not $k-1$.</div></details></div>
+
+  <h2>Chapter 8 — Causation (all wording, no formulas)</h2>
+
+  <h3>8a · Can we conclude causation? (critique a study)</h3>
+  <div class="card"><span class="tag">Theory</span>Association alone has three explanations: $x$ causes $y$; $y$ causes $x$; or a <b>confounder</b> $z$ causes both. An <b>observational</b> study (you only <i>watch</i> who has which $x$) can show association but not causation, because confounders may differ between groups. To critique: (1) name the design; (2) if observational, propose a specific confounder or reverse-causation; (3) conclude "association, not proven cause."</div>
+  <div class="callout example"><span class="tag">Worked example</span>"Coffee drinkers have more heart disease — so coffee causes it?" → Observational. A plausible <b>confounder is smoking</b>: smokers tend to drink more coffee <i>and</i> smoking causes heart disease, creating the link with no causal role for coffee. ⇒ Cannot conclude coffee causes heart disease.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>A university finds students who use the tutoring centre have <b>lower</b> grades, and concludes tutoring hurts performance. Critique this.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">Observational, and the conclusion is almost certainly wrong. <b>Reverse causation / confounding:</b> struggling students are the ones who <i>seek</i> tutoring, so low grades drive tutoring use, not the reverse (prior ability is the confounder). A fair test would randomly assign tutoring. ⇒ The data show association, not that tutoring lowers grades.</div></details></div>
+
+  <h3>8b · Why experiments beat observation (randomization &amp; the adherer trap)</h3>
+  <div class="card"><span class="tag">Theory</span>A <b>randomized experiment</b> assigns treatment by chance. This <b>balances all confounders — even unmeasured, unknown ones — across the groups</b>, so the only systematic difference left is the treatment, and any outcome gap can be attributed to it. A <b>placebo</b> separates the drug's real effect from the effect of being treated; <b>double-blind</b> (neither patient nor assessor knows) removes expectation bias. Breaking randomization (analysing only compliers) reintroduces confounding.</div>
+  <div class="callout example"><span class="tag">Worked example</span>"Why can a randomized trial claim causation when an observational study can't?" → Random assignment makes treated and control groups alike on average in <i>every</i> variable, known and unknown; so an outcome difference must be due to the treatment, not a lurking difference. Observational groups self-select and can differ in hidden ways.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>In a trial, patients who <b>took all their pills</b> did much better than those who didn't — "so the drug works, you just have to take it." Why doesn't this show the drug works? (This is the clofibrate study.)
+  <details class="yt"><summary>Solution</summary><div class="yt-body">Comparing adherers vs non-adherers <b>breaks the randomization</b> — adherence is self-selected. People who faithfully take pills tend to be healthier / more conscientious overall, a <b>confounder</b>. The tell: in clofibrate, faithful <b>placebo</b>-takers <i>also</i> did better than non-adherent placebo-takers — yet a placebo can't work. So the "adherence effect" is confounding, not drug efficacy. Compare the randomized groups <i>as assigned</i>.</div></details></div>
+
+  <h3>8c · Simpson's paradox</h3>
+  <div class="card"><span class="tag">Theory</span>Simpson's paradox is a confounder strong enough to <b>reverse</b> the conclusion: a trend holding in every subgroup flips when the subgroups are pooled, because the subgroups differ in size and baseline rate. The fix is to find the lurking subgroup variable and compare <i>within</i> it, not on pooled totals.</div>
+  <div class="callout example"><span class="tag">Worked example</span>A university admits women at a lower rate <i>overall</i>, yet within <b>each department</b> women are admitted at an equal-or-higher rate. Resolution: women applied more to <b>competitive departments</b> (low admit rates for everyone); department is the confounder. The per-department comparison is the honest one.</div>
+  <div class="prob"><div class="pn">Your turn — you solve this</div>Hospital A has a higher <b>overall</b> death rate than Hospital B, yet A has a <b>lower</b> death rate for both "severe" and "mild" patients separately. Explain how this happens and which hospital looks better.
+  <details class="yt"><summary>Solution</summary><div class="yt-body">Simpson's paradox: the confounder is <b>case severity</b>. Hospital A treats a far larger share of severe (high-risk) patients, which inflates its <i>pooled</i> death rate even though it does better <i>within</i> each severity group. Judged fairly (within severity), <b>Hospital A is better</b>; the overall rate misleads because the patient mixes differ.</div></details></div>
+
+  <p style="color:var(--fg-soft);margin-top:2rem">Every "Your turn" uses the same technique as the worked example directly above it, with new numbers — so matching the method is the win. For a full timed run, go to the <a href="#" data-goto="final">Practice Final</a>.</p>
+</section>
+
+<!-- ============================ PRACTICE FINAL ============================ -->
+<section class="panel wb" id="final">
+  <span class="pill">MOCK EXAM</span>
+  <h1 style="margin:.3rem 0">Practice Final — full step-by-step solutions</h1>
+  <p class="lead">A cumulative mock in the real exam's style: weighted to Ch 5–8, with the Ch 2 &amp; 4 tools they lean on. 14 questions, ~75 marks. Give yourself ~2 hours, calculator + the formula sheet, then reveal each worked solution.</p>
+  <div class="callout remember"><span class="tag">Rules of engagement</span>Do the whole paper <b>before</b> opening any solution — the real skill is choosing the method under pressure. The provided formula sheet has the formulas; what it can't give you is <i>which</i> one, the right degrees of freedom, and the sentence of interpretation. That is what every solution below drills.</div>
+
+  <h2>Section A — Foundations (Ch 2 &amp; 4)</h2>
+
+  <div class="prob"><div class="pn">Q1 · Ch 2 · Maximum likelihood &nbsp;[4 marks]</div>
+  Daily counts of server crashes over $n=5$ days are $4,2,5,3,6$. Assume $Y_i\sim$ Poisson$(\theta)$. Derive the MLE $\hat\theta$ (show the log-likelihood and its derivative) and give its value.
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <ol class="steps"><li>$L(\theta)=\prod_{i=1}^n\dfrac{\theta^{y_i}e^{-\theta}}{y_i!}$, so $\ell(\theta)=\Big(\sum y_i\Big)\ln\theta-n\theta+\text{const}$.</li>
+  <li>$\ell'(\theta)=\dfrac{\sum y_i}{\theta}-n$.</li>
+  <li>Set $\ell'(\theta)=0\Rightarrow\hat\theta=\dfrac{\sum y_i}{n}$; &nbsp;$\ell''=-\dfrac{\sum y_i}{\theta^2}\lt0$ confirms a maximum.</li>
+  <li>$\sum y_i=20$, $n=5\Rightarrow\hat\theta=\bar y=\mathbf{4}$ crashes/day.</li></ol></div></details></div>
+
+  <div class="prob"><div class="pn">Q2 · Ch 4 · Confidence interval &nbsp;[4 marks]</div>
+  A sample of $n=9$ (Normal model, $\sigma$ unknown) gives $\bar y=20$, $s=3$. Construct a 95% confidence interval for $\mu$.
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <ol class="steps"><li>Pivotal $\dfrac{\bar Y-\mu}{S/\sqrt n}\sim t(8)$; for 95% use $a=t_{8,\,0.975}=2.306$.</li>
+  <li>Standard error $=s/\sqrt n=3/3=1$.</li>
+  <li>Margin $=a\cdot\text{SE}=2.306\cdot1=2.306$.</li>
+  <li>CI $=20\pm2.31=[\mathbf{17.69,\ 22.31}]$.</li></ol></div></details></div>
+
+  <h2>Section B — Testing (Ch 5)</h2>
+
+  <div class="prob"><div class="pn">Q3 · Ch 5 · Test a mean &nbsp;[5 marks]</div>
+  A label claims $\mu_0=50$. A sample of $n=20$ gives $\bar y=52$, $s=4$. Test $H_0:\mu=50$ and state the strength of evidence.
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <ol class="steps"><li>$\sigma$ unknown ⇒ $t$-test. $d=\dfrac{|\bar y-\mu_0|}{s/\sqrt n}=\dfrac{|52-50|}{4/\sqrt{20}}=\dfrac{2}{0.894}=2.236$.</li>
+  <li>Under $H_0$, $d\sim t(19)$; two-sided $p=2P(T\ge2.236)=0.0375$.</li>
+  <li>$0.01\lt p\le0.05\Rightarrow$ <b>evidence against $H_0$</b> — the mean appears to differ from 50.</li></ol></div></details></div>
+
+  <div class="prob"><div class="pn">Q4 · Ch 5 · Test a variance &nbsp;[5 marks]</div>
+  A spec requires $\sigma_0=3$. A sample of $n=12$ gives $s^2=27$. Test $H_0:\sigma=3$.
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <ol class="steps"><li>$u=\dfrac{(n-1)s^2}{\sigma_0^2}=\dfrac{11\cdot27}{9}=33$.</li>
+  <li>Under $H_0$, $U\sim\chi^2(11)$ (mean 11); $u=33$ sits far in the upper tail.</li>
+  <li>$p=2P(U\ge33)=0.001\Rightarrow$ <b>strong evidence</b> the true spread exceeds 3.</li></ol></div></details></div>
+
+  <div class="prob"><div class="pn">Q5 · Ch 5 · Likelihood-ratio test &nbsp;[6 marks]</div>
+  A new treatment succeeds in $y=52$ of $n=80$ patients; the historic rate is $\theta_0=0.5$. Use the LRT for $H_0:\theta=0.5$.
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <ol class="steps"><li>$\hat\theta=52/80=0.65$.</li>
+  <li>$\lambda=-2\big[y\ln\tfrac{\theta_0}{\hat\theta}+(n-y)\ln\tfrac{1-\theta_0}{1-\hat\theta}\big]=-2\big[52\ln\tfrac{0.5}{0.65}+28\ln\tfrac{0.5}{0.35}\big]$.</li>
+  <li>$=-2\big[52(-0.2624)+28(0.3567)\big]=-2(-3.66)=7.31$.</li>
+  <li>$\Lambda\sim\chi^2(1)$: $p=2\big[1-P(Z\le\sqrt{7.31})\big]=2[1-P(Z\le2.70)]=0.0068$.</li>
+  <li>⇒ <b>strong evidence</b> the success rate differs from (exceeds) 0.5.</li></ol></div></details></div>
+
+  <div class="prob"><div class="pn">Q6 · Ch 5 · CI ↔ test duality &nbsp;[4 marks]</div>
+  A 95% CI for $\mu$ is $[47,\,53]$. Without recomputing, what does a 5%-level two-sided test conclude for (a) $H_0:\mu=50$, (b) $H_0:\mu=55$?
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <ol class="steps"><li>Duality: $\theta_0$ <i>inside</i> the 95% CI $\iff p\ge0.05$ (no evidence); <i>outside</i> $\iff p\lt0.05$ (evidence).</li>
+  <li>(a) $50\in[47,53]\Rightarrow p\ge0.05\Rightarrow$ <b>no evidence</b> against $\mu=50$.</li>
+  <li>(b) $55\notin[47,53]\Rightarrow p\lt0.05\Rightarrow$ <b>evidence</b> against $\mu=55$.</li></ol></div></details></div>
+
+  <h2>Section C — Regression (Ch 6)</h2>
+
+  <div class="prob"><div class="pn">Q7 · Ch 6 · Fit a line, test the slope &nbsp;[6 marks]</div>
+  Summaries: $n=10$, $S_{xx}=250$, $S_{xy}=200$, $S_{yy}=190$, $\bar x=12$, $\bar y=30$. Fit the least-squares line and test $H_0:\beta=0$.
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <ol class="steps"><li>$\hat\beta=\dfrac{S_{xy}}{S_{xx}}=\dfrac{200}{250}=0.8$; $\hat\alpha=\bar y-\hat\beta\bar x=30-0.8(12)=20.4$ ⇒ $\hat y=20.4+0.8x$.</li>
+  <li>$s_e=\sqrt{\dfrac{S_{yy}-\hat\beta S_{xy}}{n-2}}=\sqrt{\dfrac{190-0.8\cdot200}{8}}=\sqrt{30/8}=1.936$.</li>
+  <li>$d=\dfrac{|\hat\beta|}{s_e/\sqrt{S_{xx}}}=\dfrac{0.8}{1.936/\sqrt{250}}=\dfrac{0.8}{0.1225}=6.53$, &nbsp;$t(8)$.</li>
+  <li>$p\approx0.0002\Rightarrow$ <b>very strong evidence</b> of a linear relationship.</li></ol></div></details></div>
+
+  <div class="prob"><div class="pn">Q8 · Ch 6 · Mean response vs prediction &nbsp;[6 marks]</div>
+  Using the Q7 fit ($s_e=1.936$, $\bar x=12$, $S_{xx}=250$, $a=t_{8,\,0.975}=2.306$), at $x_0=15$ give (a) a 95% CI for the mean response and (b) a 95% prediction interval for one new observation.
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <ol class="steps"><li>$\hat\mu=20.4+0.8(15)=32.4$.</li>
+  <li>Core $=\dfrac1n+\dfrac{(x_0-\bar x)^2}{S_{xx}}=\dfrac1{10}+\dfrac{(15-12)^2}{250}=0.1+0.036=0.136$.</li>
+  <li>(a) Mean CI $=32.4\pm2.306\cdot1.936\sqrt{0.136}=32.4\pm1.65=[\mathbf{30.75,\ 34.05}]$.</li>
+  <li>(b) Prediction $=32.4\pm2.306\cdot1.936\sqrt{1.136}=32.4\pm4.76=[\mathbf{27.64,\ 37.16}]$ — wider by the "$+1$".</li></ol></div></details></div>
+
+  <div class="prob"><div class="pn">Q9 · Ch 6 · Two independent samples &nbsp;[6 marks]</div>
+  Two independent groups, each $n=10$. Group 1: $\bar y_1=26$, $s_1^2=16$. Group 2: $\bar y_2=22$, $s_2^2=20$. Test whether the means differ.
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <ol class="steps"><li>Separate groups ⇒ pooled two-sample $t$. $s_p^2=\dfrac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}=\dfrac{9\cdot16+9\cdot20}{18}=\dfrac{324}{18}=18$, so $s_p=4.243$.</li>
+  <li>$d=\dfrac{|\bar y_1-\bar y_2|}{s_p\sqrt{1/n_1+1/n_2}}=\dfrac{4}{4.243\cdot0.447}=\dfrac{4}{1.897}=2.108$, &nbsp;$t(18)$.</li>
+  <li>$p=2P(T\ge2.108)=0.049\Rightarrow$ <b>(just) evidence</b> the means differ. Report the borderline value honestly rather than rounding it away.</li></ol></div></details></div>
+
+  <div class="prob"><div class="pn">Q10 · Ch 6 · Read R's <code>lm()</code> output &nbsp;[4 marks]</div>
+  <code>summary(lm(y~x))</code> prints: <code>(Intercept)</code> Estimate $20.4$, Std.Error $2.80$; <code>x</code> Estimate $0.8$, Std.Error $0.1225$, t $6.53$, Pr(&gt;|t|) $0.0002$; Residual SE $1.936$ on $8$ df. (a) State the fitted line. (b) Is the slope significant? (c) Give a 95% CI for the slope.
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <ol class="steps"><li>(a) Estimates give $\hat y=20.4+0.8x$.</li>
+  <li>(b) Pr$(\gt|t|)=0.0002\ll0.001\Rightarrow$ very strong evidence $\beta\neq0$.</li>
+  <li>(c) $a=t_{8,\,0.975}=2.306$; CI $=\hat\beta\pm a\cdot$Std.Error $=0.8\pm2.306(0.1225)=0.8\pm0.283=[\mathbf{0.52,\ 1.08}]$.</li></ol>
+  Read the numbers straight off the table — the exam never asks you to recompute from raw data.</div></details></div>
+
+  <h2>Section D — Goodness of Fit &amp; Causation (Ch 7–8)</h2>
+
+  <div class="prob"><div class="pn">Q11 · Ch 7 · Goodness of fit &nbsp;[5 marks]</div>
+  A model says 5 outcomes are equally likely. In $n=200$ trials you observe $48,35,42,39,36$. Test the fit.
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <ol class="steps"><li>Equally likely ⇒ $e_j=200/5=40$ each (no parameter estimated).</li>
+  <li>$d=\sum\dfrac{(y_j-e_j)^2}{e_j}=\dfrac{8^2+(-5)^2+2^2+(-1)^2+(-4)^2}{40}=\dfrac{64+25+4+1+16}{40}=\dfrac{110}{40}=2.75$.</li>
+  <li>df $=k-1=4$; $p=P(\chi^2_4\ge2.75)=0.60\Rightarrow$ <b>no evidence</b> against equal likelihood.</li></ol></div></details></div>
+
+  <div class="prob"><div class="pn">Q12 · Ch 7 · Two-way table &nbsp;[6 marks]</div>
+  Pass/fail by study method. Method A: $45$ pass, $15$ fail (row 60). Method B: $30$ pass, $30$ fail (row 60). Test whether passing depends on method.
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <ol class="steps"><li>Column totals $75$ pass, $45$ fail; $n=120$. Expected $e_{ij}=\dfrac{r_i c_j}{n}$: $e_{A,\text{pass}}=\dfrac{60\cdot75}{120}=37.5$, $e_{A,\text{fail}}=22.5$, $e_{B,\text{pass}}=37.5$, $e_{B,\text{fail}}=22.5$.</li>
+  <li>$d=\dfrac{(45-37.5)^2}{37.5}+\dfrac{(15-22.5)^2}{22.5}+\dfrac{(30-37.5)^2}{37.5}+\dfrac{(30-22.5)^2}{22.5}=1.5+2.5+1.5+2.5=8.0$.</li>
+  <li>df $=(2-1)(2-1)=1$; $p=P(\chi^2_1\ge8.0)=0.0047\Rightarrow$ <b>strong evidence</b> passing depends on method.</li></ol></div></details></div>
+
+  <div class="prob"><div class="pn">Q13 · Ch 8 · Critique a causal claim &nbsp;[5 marks]</div>
+  An observational study finds adults who exercise regularly have much lower rates of depression, and concludes exercise prevents depression. Give two distinct reasons this conclusion is not justified, and state what study would settle it.
+  <details class="yt"><summary>Model answer</summary><div class="yt-body">
+  It is <b>observational</b>, so it shows association, not proven cause. Two distinct threats:
+  <ol class="steps"><li><b>Reverse causation:</b> depression itself saps motivation to exercise, so low mood could be <i>causing</i> low exercise rather than the other way round.</li>
+  <li><b>Confounding:</b> a third variable — general physical health, income, or social support — could raise exercise <i>and</i> lower depression, producing the link with no direct causal arrow.</li>
+  <li><b>What would settle it:</b> a <b>randomized experiment</b> — randomly assign an exercise programme vs a control. Randomization balances confounders (even unknown ones), so a resulting difference in depression is attributable to exercise.</li></ol></div></details></div>
+
+  <div class="prob"><div class="pn">Q14 · Ch 8 · Simpson's paradox &nbsp;[5 marks]</div>
+  A pooled table shows Treatment X has a higher overall recovery rate than Treatment Y. Yet when patients are split into "mild" and "severe," Y recovers a higher fraction in <i>both</i> groups. (a) Name the phenomenon. (b) Explain how it arises. (c) Which treatment is actually better, and what does this say about pooled rates?
+  <details class="yt"><summary>Model answer</summary><div class="yt-body">
+  <ol class="steps"><li>(a) <b>Simpson's paradox.</b></li>
+  <li>(b) <b>Case severity is a confounder.</b> Treatment X was given mostly to <i>mild</i> patients (who recover easily), which inflates X's pooled rate, while Y handled more <i>severe</i> cases. Because the patient mix differs between the two treatments, pooling distorts the comparison.</li>
+  <li>(c) Within <i>each</i> severity group Y recovers more, so <b>Y is the better treatment</b>. Pooled rates can reverse the truth when the groups differ in a lurking variable — compare <i>within</i> subgroups, or run a randomized trial so the case mix is balanced.</li></ol></div></details></div>
+
+  <div class="callout intuition"><span class="tag">After you finish</span>Score each solution on <i>method</i>, not just the final number: did you pick the right test/interval, the right distribution, the right degrees of freedom, and write a sentence of interpretation? Any question where the method slipped → reopen that technique in the <a href="#" data-goto="workbook">Workbook</a> and redo its "Your turn."</div>
 </section>
 
 <!-- ============================ FORMULA SHEET ============================ -->

@@ -183,6 +183,7 @@ window.MathJax={
       <button data-p="playbook">★ Exam Playbook</button>
       <button data-p="workbook">★ Workbook · Drill</button>
       <button data-p="final">★ Practice Final</button>
+      <button data-p="official">★ Official Final</button>
       <button data-p="sheet">Formula Sheet</button>
       <button data-p="decode">Decode Sheet</button>
       <button data-p="rcode">R Toolkit</button>
@@ -1931,6 +1932,68 @@ window.MathJax={
   <li>(c) Within <i>each</i> severity group Y recovers more, so <b>Y is the better treatment</b>. Pooled rates can reverse the truth when the groups differ in a lurking variable — compare <i>within</i> subgroups, or run a randomized trial so the case mix is balanced.</li></ol></div></details></div>
 
   <div class="callout intuition"><span class="tag">After you finish</span>Score each solution on <i>method</i>, not just the final number: did you pick the right test/interval, the right distribution, the right degrees of freedom, and write a sentence of interpretation? Any question where the method slipped → reopen that technique in the <a href="#" data-goto="workbook">Workbook</a> and redo its "Your turn."</div>
+</section>
+
+<!-- ============================ OFFICIAL FINAL ============================ -->
+<section class="panel wb" id="official">
+  <span class="pill">OFFICIAL PRACTICE FINAL</span>
+  <h1 style="margin:.3rem 0">Official Practice Final — worked &amp; taught</h1>
+  <p class="lead">The real practice final (Boudreau &amp; Dawoud, F2026) with the instructor's solutions, taught step by step. All five questions are <b>Ch 5–8</b> — exactly the final's focus. Every number is checked against the official key.</p>
+  <div class="callout remember"><span class="tag">Course convention on the formula sheet</span>The subscript on $t_{n;p}$, $z_p$, $\chi^2_{n;p}$ <b>is the confidence level</b> — e.g. $t_{13;0.95}=2.16$ already is the two-sided 95% value. Don't re-split to $0.975$.</div>
+
+  <div class="prob"><div class="pn">Q1 · Ch 7 &amp; 8 · Two-way table + causation</div>
+  700 adults, vaccination status × flu (people <i>chose</i> whether to vaccinate):
+  <div class="tbl-wrap"><table><tr><th></th><th>Flu</th><th>No flu</th><th>Total</th></tr>
+  <tr><td>Vaccinated</td><td>18</td><td>382</td><td>400</td></tr>
+  <tr><td>Not vaccinated</td><td>33</td><td>267</td><td>300</td></tr>
+  <tr><td>Total</td><td>51</td><td>649</td><td>700</td></tr></table></div>
+  <div class="callout intuition"><span class="tag">What it tests</span>A 2×2 <b>test of independence</b> (Ch 7), then a <b>causation</b> critique (Ch 8). Expected counts come from the margins; df $=(a-1)(b-1)$.</div>
+  <details class="yt"><summary>Step-by-step solution (a–d)</summary><div class="yt-body">
+  <b>(a)</b> $H_0:\theta_{ij}=\alpha_i\beta_j$ for all $(i,j)$ (status and flu independent); $H_a:\theta_{ij}\neq\alpha_i\beta_j$ for $\ge1$ pair, with $\alpha_i=P(\text{row }i)$, $\beta_j=P(\text{col }j)$. Expected $e_{ij}=\dfrac{r_ic_j}{n}$: $e_{11}=\dfrac{400\cdot51}{700}=29.14$, $e_{12}=370.86$, $e_{21}=21.86$, $e_{22}=278.14$ (check $29.14+370.86=400$ ✓).
+  <br><b>(b)</b> $\lambda=2\sum_i\sum_j y_{ij}\ln\dfrac{y_{ij}}{e_{ij}}=2\big[18\ln\tfrac{18}{29.14}+382\ln\tfrac{382}{370.86}+33\ln\tfrac{33}{21.86}+267\ln\tfrac{267}{278.14}\big]=10.63$. df $=(2-1)(2-1)=1$; $p=P(\chi^2_1\ge10.63)\lt0.005$ ⇒ <b>reject $H_0$</b>: status and flu are not independent.
+  <br><b>(c)</b> $P(\text{flu}\mid\text{vacc.})=\dfrac{18}{400}=4.5\%$; $P(\text{flu}\mid\text{not vacc.})=\dfrac{33}{300}=11\%$.
+  <br><b>(d)</b> <b>No</b> — the study is <b>observational</b> (self-selected). A plausible <b>confounder is health-consciousness</b>: people who vaccinate may also wash hands / avoid sick contacts, lowering flu risk on its own.</div></details></div>
+
+  <div class="prob"><div class="pn">Q2 · Ch 6 / 5 · Two-sample Gaussian (common σ)</div>
+  Battery lifetimes. Brand Y: $n=8$, mean $42.1$, s.d. $3.4$. Brand X: $n=7$, mean $38.6$, s.d. $3.9$. Assume Gaussian, common $\sigma$.
+  <div class="callout intuition"><span class="tag">What it tests</span>Pooling two variances; a two-sided vs one-sided two-sample $t$; a CI for the mean difference; and why one-sided and two-sided can disagree. Use $t(n_1+n_2-2)=t(13)$.</div>
+  <details class="yt"><summary>Step-by-step solution (a–e)</summary><div class="yt-body">
+  <b>(a)</b> $s_p^2=\dfrac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}=\dfrac{7(3.4^2)+6(3.9^2)}{13}=\dfrac{80.92+91.26}{13}=13.24$. Ratio $\dfrac{s_2^2}{s_1^2}=\dfrac{15.21}{11.56}=1.32\lt4$ ⇒ equal-variance assumption very reasonable.
+  <br><b>(b)</b> $d=\dfrac{|42.1-38.6|}{\sqrt{13.24}\,\sqrt{1/8+1/7}}=1.858$, $t(13)$. $p=2(1-P(t_{13}\le1.858))\approx0.10\gt0.05$ ⇒ <b>fail to reject</b>: no evidence they differ.
+  <br><b>(c)</b> One-sided $H_1:\mu_Y\gt\mu_X$: same statistic without the absolute value, $d=1.858$; reject only for large $d$: $p=P(t_{13}\gt1.858)\lt0.05$ ⇒ <b>reject</b> — Brand Y lasts longer.
+  <br><b>(d)</b> 95% CI for $\mu_Y-\mu_X$: $3.5\pm t_{13;0.95}\,s_p\sqrt{\tfrac18+\tfrac17}=3.5\pm2.16\sqrt{13.24}\sqrt{\tfrac18+\tfrac17}=3.5\pm4.068=[-0.57,\ 7.57]$.
+  <br><b>(e)</b> No contradiction: (b) is two-sided ($p\approx0.10$), (c) one-sided ($p\approx0.043$). The one-sided test puts all 5% in one tail, so it rejects when the effect is in the hypothesized direction while the two-sided test (just above 5%) does not.</div></details></div>
+
+  <div class="prob"><div class="pn">Q3 · Ch 6 · Simple linear regression</div>
+  12 students: hours $x$ vs score $y$, $Y_i\sim N(\beta_0+\beta_1x_i,\sigma^2)$. $n=12$, $\sum x_i=75$, $\sum y_i=833$, $\sum(x_i-\bar x)^2=88.25$, $S_{xy}=309.7511$, $S_{yy}=1098.9211$.
+  <div class="callout intuition"><span class="tag">What it tests</span>Fit the line, estimate $\sigma^2$, test the slope, CI for the slope, and recognize <b>extrapolation</b>. Slope test uses $t(n-2)=t(10)$.</div>
+  <details class="yt"><summary>Step-by-step solution (a–e)</summary><div class="yt-body">
+  <b>(a)</b> $\hat\beta_1=\dfrac{S_{xy}}{S_{xx}}=\dfrac{309.75}{88.25}=3.51$; $\hat\beta_0=\bar y-\hat\beta_1\bar x=\dfrac{833}{12}-3.51\cdot\dfrac{75}{12}=47.48$ ⇒ $\hat y=47.48+3.51x$.
+  <br><b>(b)</b> $s_e^2=\dfrac{1}{n-2}(S_{yy}-\hat\beta_1S_{xy})=\dfrac{1}{10}(1098.92-3.51\cdot309.75)=1.17$.
+  <br><b>(c)</b> $d=\dfrac{|\hat\beta_1|}{s_e/\sqrt{\sum(x_i-\bar x)^2}}=\dfrac{3.51}{\sqrt{1.17}/\sqrt{88.25}}=\dfrac{3.51}{0.1152}=30.46$, $t(10)$; $p\approx0$ ⇒ <b>reject $H_0$</b>: very strong linear association.
+  <br><b>(d)</b> 95% CI: $\hat\beta_1\pm t_{10;0.95}\dfrac{s_e}{\sqrt{\sum(x_i-\bar x)^2}}=3.51\pm2.228(0.1152)=3.51\pm0.2565=[3.25,\ 3.77]$. Each extra hour ⇒ mean score $3.25$–$3.77$ higher.
+  <br><b>(e)</b> $\bar x=6.25$, so $x=25$ is far outside the data — extreme <b>extrapolation</b>. It gives $\hat y=47.48+3.51(25)=135.23$ (135%), impossible ⇒ <b>not sensible</b>.</div></details></div>
+
+  <div class="prob"><div class="pn">Q4 · Ch 6 · Reading <code>lm()</code> output</div>
+  Electricity cost on house size, $n=25$, with blanks:
+  <div class="card formula" style="text-align:left"><code>            Estimate Std. Error t value Pr(&gt;|t|)<br>(Intercept)  10.2000     2.6000    (A)     (B)<br>size          1.8500     0.4200    (C)     (D)<br>Residual standard error: 3.1 on (E) degrees of freedom</code></div>
+  <div class="callout intuition"><span class="tag">What it tests</span>t value = Estimate ÷ Std.Error; residual df $=n-2$; building a slope CI from the printed SE; and backing out $S_{xx}$ from the slope's SE.</div>
+  <details class="yt"><summary>Step-by-step solution (a–d)</summary><div class="yt-body">
+  <b>(a)</b> $(A)=10.2/2.6=3.92$, $(C)=1.85/0.42=4.40$, $(E)=n-2=23$. From a $t_{23}$ table both $(B)$ and $(D)$ are tiny ($p\lt0.001$) — highly significant.
+  <br><b>(b)</b> The slope's Std.Error <i>is</i> $\sqrt{\hat V(\hat\beta_1)}=0.42$, so 95% CI $=1.85\pm t_{23;0.95}(0.42)=1.85\pm2.069(0.42)=1.85\pm0.8688=[0.98,\ 2.72]$.
+  <br><b>(c)</b> With $\hat V(\hat\beta_1)=\dfrac{s_e^2}{(n-1)S_{xx}}=0.42^2$: $S_{xx}=\dfrac{s_e^2}{(n-1)0.42^2}=\dfrac{3.1^2}{24\cdot0.42^2}=2.27$.
+  <br><b>(d)</b> $\hat\beta_0$ is the mean cost for a house of <b>0</b> sq ft — not meaningful (no such house).</div></details></div>
+
+  <div class="prob"><div class="pn">Q5 · Ch 5 · Two proportions</div>
+  Design 1 → 150 visitors, 84 sign up; Design 2 → 150, 66 sign up. $Y_1\sim\text{Bin}(150,\theta_1)$, $Y_2\sim\text{Bin}(150,\theta_2)$, independent; $\tilde\theta_j=Y_j/n_j$.
+  <div class="callout intuition"><span class="tag">What it tests</span>Variance of a difference of proportions; a CLT interval (<b>unpooled</b> SE); and a pooled-SE test (<b>pooled</b> because under $H_0$ both share one $\theta$).</div>
+  <details class="yt"><summary>Step-by-step solution (a–d)</summary><div class="yt-body">
+  <b>(a)</b> By independence and $\text{Var}(Y_j)=n_j\theta_j(1-\theta_j)$: $\text{Var}(\tilde\theta_1-\tilde\theta_2)=\dfrac{\theta_1(1-\theta_1)}{n_1}+\dfrac{\theta_2(1-\theta_2)}{n_2}$.
+  <br><b>(b)</b> $\hat\theta_1=0.56$, $\hat\theta_2=0.44$: CI $=(0.56-0.44)\pm1.96\sqrt{\tfrac{0.56(0.44)}{150}+\tfrac{0.44(0.56)}{150}}=0.12\pm1.96(0.0573)=[0.0077,\ 0.2323]$.
+  <br><b>(c)</b> Pooled $\hat\theta_p=\dfrac{84+66}{300}=0.5$ (under $H_0$ one common $\theta$). $d=\dfrac{0.12}{\sqrt{0.5(0.5)(1/150+1/150)}}=2.08$; $p=2(1-P(Z\le2.08))=0.0376$ ⇒ <b>reject $H_0$</b>.
+  <br><b>(d)</b> $p=0.0376\lt0.05$ ⇒ the designs differ. Agrees with the CI, which excludes 0 — but <i>barely</i> (it almost includes 0), echoing $p$ just under 5%.</div></details></div>
+
+  <div class="callout pitfall"><span class="tag">The traps these five are built to catch</span><b>Pooled vs unpooled</b> SE for two proportions (pooled for the <i>test</i>, unpooled for the <i>CI</i>); <b>one- vs two-sided</b> p-values (Q2); <b>extrapolation</b> (Q3e); reading <code>lm()</code> rather than recomputing (Q4); and never claiming <b>causation</b> from observational data (Q1d).</div>
 </section>
 
 <!-- ============================ FORMULA SHEET ============================ -->

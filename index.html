@@ -184,6 +184,7 @@ window.MathJax={
       <button data-p="workbook">★ Workbook · Drill</button>
       <button data-p="final">★ Practice Final</button>
       <button data-p="official">★ Official Final</button>
+      <button data-p="review">★ Review Session</button>
       <button data-p="sheet">Formula Sheet</button>
       <button data-p="decode">Decode Sheet</button>
       <button data-p="rcode">R Toolkit</button>
@@ -1994,6 +1995,71 @@ window.MathJax={
   <br><b>(d)</b> $p=0.0376\lt0.05$ ⇒ the designs differ. Agrees with the CI, which excludes 0 — but <i>barely</i> (it almost includes 0), echoing $p$ just under 5%.</div></details></div>
 
   <div class="callout pitfall"><span class="tag">The traps these five are built to catch</span><b>Pooled vs unpooled</b> SE for two proportions (pooled for the <i>test</i>, unpooled for the <i>CI</i>); <b>one- vs two-sided</b> p-values (Q2); <b>extrapolation</b> (Q3e); reading <code>lm()</code> rather than recomputing (Q4); and never claiming <b>causation</b> from observational data (Q1d).</div>
+</section>
+
+<section class="panel wb" id="review">
+  <span class="pill">INSTRUCTOR REVIEW SESSION</span>
+  <h1 style="margin:.3rem 0">Final Review Session — five worked demonstrations</h1>
+  <p class="lead">The instructor's own final-review session (10 Dec 2026), rebuilt and taught. Five fully-worked problems, one per later-chapter method, each with the technique explained first and then every step shown. Different data from the Official Final tab — the same methods, drilled twice. All arithmetic re-checked by computer.</p>
+
+  <div class="callout remember"><span class="tag">The 5-step hypothesis-test recipe (every demo below follows it)</span>
+  <b>1.</b> Propose a <b>model</b> indexed by $\theta$ for the data. &nbsp;<b>2.</b> State $H_0$ (and $H_1$). &nbsp;<b>3.</b> Pick a <b>discrepancy measure</b> $D(Y)$ with $D=0$ = best agreement with $H_0$, larger $D$ = worse; let $d=D(y)$ be its observed value. &nbsp;<b>4.</b> Compute the <b>p-value</b> $=P(D\ge d;\,H_0)$. &nbsp;<b>5.</b> <b>Conclude</b> using the strength-of-evidence table ($p\gt0.10$ none · $0.05\text{–}0.10$ weak · $0.01\text{–}0.05$ evidence · $0.001\text{–}0.01$ strong · $\le0.001$ very strong).</div>
+
+  <div class="prob"><div class="pn">Demo 1 · Ch 5 · Likelihood ratio test for one parameter</div>
+  Company ABC stress-tests 20 computer power systems at 70&nbsp;°C and records each failure time (hours). The 20 times average $\bar y=934.93$. Is the <b>mean</b> failure time $\theta=1000$ hours, or not?
+  <div class="callout intuition"><span class="tag">What it tests</span>When $H_0$ fixes a single parameter $\theta$ of <i>any</i> model, the general tool is the <b>likelihood ratio test</b>. The statistic $\Lambda(\theta_0)=-2\ln\dfrac{L(\theta_0)}{L(\tilde\theta)}\sim\chi^2(1)$; only <b>large</b> values are evidence against $H_0$ (both directions of mis-fit push it up). Here the model is <b>Exponential</b> (failure times are continuous, skewed, $\ge0$).</div>
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <b>1. Model.</b> $Y_i\sim\text{Exponential}(\theta)$, density $f(y;\theta)=\tfrac1\theta e^{-y/\theta}$ for $y\ge0$, with $E(Y)=\theta$ (so $\theta$ <i>is</i> the mean failure time). The MLE is $\hat\theta=\bar y=934.93$.
+  <br><b>2. Hypotheses.</b> $H_0:\theta=1000$ vs $H_1:\theta\neq1000$.
+  <br><b>3. Statistic.</b> The likelihood is $L(\theta)=\prod_{i=1}^{n}\tfrac1\theta e^{-y_i/\theta}=\theta^{-n}e^{-n\bar y/\theta}$. So
+  $$\lambda(\theta_0)=-2\ln\frac{\theta_0^{-n}e^{-n\bar y/\theta_0}}{\hat\theta^{-n}e^{-n\bar y/\hat\theta}}=-2\Big[n\ln\tfrac{\hat\theta}{\theta_0}+n\bar y\big(\tfrac1{\hat\theta}-\tfrac1{\theta_0}\big)\Big]=0.0885.$$
+  <br><b>4. p-value.</b> Under $H_0$, $\Lambda(\theta_0)\sim\chi^2(1)$, so $p=P\!\big(\chi^2_1\ge0.0885\big)=0.766$.
+  <br><b>5. Conclude.</b> $p=0.766\gt0.10$ ⇒ <b>no evidence</b> against $H_0$: a mean failure time of 1000 hours is entirely consistent with the data.</div></details></div>
+
+  <div class="prob"><div class="pn">Demo 2 · Ch 6 · Two-sample Gaussian, common variance</div>
+  A directed-reading program is tested. <b>Treatment</b> class: $n_1=21$, $\bar y_1=51.48$, $s_1=11.01$. <b>Control</b> class: $n_2=23$, $\bar y_2=41.52$, $s_2=17.15$. Do the mean reading scores differ?
+  <div class="callout intuition"><span class="tag">What it tests</span>Two <b>independent</b> groups (not matched pairs), Gaussian, variance unknown but assumed <b>equal</b> ⇒ <b>pool</b> the two sample variances into $s_p^2$ and use $d=\dfrac{|\bar y_1-\bar y_2|}{s_p\sqrt{1/n_1+1/n_2}}\sim t(n_1+n_2-2)$. The $\sqrt{\;}$ on $s_p^2$ is the step people drop.</div>
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <b>1. Model.</b> $Y_{1i}\sim G(\mu_1,\sigma)$ ($i=1,\dots,21$) and $Y_{2i}\sim G(\mu_2,\sigma)$ ($i=1,\dots,23$), all independent.
+  <br><b>Paired?</b> No — two separate classes, not the same student twice, so paired procedures don't apply. <b>Equal variance?</b> $s_2^2/s_1^2=294.1/121.2=2.4\lt4$, so pooling is reasonable.
+  <br><b>2. Hypotheses.</b> $H_0:\mu_1-\mu_2=0$ vs $H_a:\mu_1-\mu_2\neq0$.
+  <br><b>3. Pool, then the statistic.</b> $s_p^2=\dfrac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}=\dfrac{20(11.01^2)+22(17.15^2)}{42}=211.788$, so $s_p=\sqrt{211.788}=14.55$. Then
+  $$d=\frac{|51.48-41.52|}{14.55\sqrt{\tfrac1{21}+\tfrac1{23}}}=\frac{9.96}{14.55\times0.3018}=\frac{9.96}{4.392}=2.27.$$
+  <br><b>4. p-value.</b> $T\sim t(n_1+n_2-2)=t(42)$, so $p=2\,P(t_{42}\ge2.27)\approx0.029$.
+  <br><b>5. Conclude.</b> $0.01\lt p\le0.05$ ⇒ there <b>is evidence</b> against $H_0$: the reading program raises the mean score.</div></details>
+  <div class="callout pitfall"><span class="tag">Heads-up: slip on the annotated review slide</span>The posted slide writes $d=0.2066$ and $p=0.8373$ ("no evidence"). That's a <b>live-session arithmetic slip</b>: it divided by $s_p^2=211.788$ instead of by $s_p=\sqrt{211.788}=14.55$. The correct division is $9.96/(14.55\times0.302)=2.27$, giving $p\approx0.029$. <b>The method on the slide is exactly right</b> — only the final number is off, and the real conclusion flips to "<b>evidence the program works</b>" (this is the classic DRP result). Always square-root $s_p^2$ before dividing.</div></div>
+
+  <div class="prob"><div class="pn">Demo 3 · Ch 7 · Goodness of fit — is a Poisson model right?</div>
+  Sidney Crosby's points-per-game over $n=783$ games: observed games with $0,1,2,3,4,5,6,\ge7$ points are $219,259,185,90,24,4,2,0$. Mean $\bar x=1.31$. Does a <b>Poisson</b> model fit?
+  <div class="callout intuition"><span class="tag">What it tests</span>Fitting a named distribution to counts: estimate its parameter, get <b>expected</b> counts $e_j=n\,P(X=j)$, then measure observed-vs-expected with $\Lambda=2\sum y_j\ln\tfrac{y_j}{e_j}$ (or Pearson $D=\sum\tfrac{(y_j-e_j)^2}{e_j}$). Two rules bite here: <b>merge any cell with expected $\lt5$</b>, and <b>df $=k-1-p$</b> where $k$ = categories after merging and $p$ = parameters you estimated.</div>
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <b>1. Model.</b> $X\sim\text{Poisson}(\mu)$, pmf $f(x;\mu)=\dfrac{\mu^x e^{-\mu}}{x!}$. Estimate $\hat\mu=\bar x=1.31$ — that's <b>one</b> parameter estimated, so $p=1$.
+  <br><b>2. Hypotheses.</b> $H_0:$ a Poisson model is appropriate.
+  <br><b>3. Expected counts.</b> $e_j=n\,P(X=j)$: $e_0=783\,e^{-1.31}=211.27$, then $272.76,\,181.28,\,79.16,\,25.92,\,6.79,\,1.48,\,0.28$ for $j=1,\dots,\ge7$. The last three ($6.79,1.48,0.28$) sit below (or near) 5, so <b>merge $\{5,6,\ge7\}$</b> into one cell: observed $4+2+0=6$, expected $\approx8.55$. Now $k=6$ categories: $0,1,2,3,4,\{5+\}$.
+  <br><b>4. Statistic &amp; p-value.</b> $\lambda=2\sum_{j} y_j\ln\dfrac{y_j}{e_j}=2\big[219\ln\tfrac{219}{211.27}+\cdots+6\ln\tfrac{6}{8.55}\big]=4.057$. df $=k-1-p=6-1-1=4$, so $p=P\!\big(\chi^2_4\ge4.057\big)=0.398$.
+  <br><b>5. Conclude.</b> $p=0.398\gt0.10$ ⇒ <b>no evidence</b> against $H_0$: Poisson is a reasonable model for his scoring.</div></details></div>
+
+  <div class="prob"><div class="pn">Demo 4 · Ch 7 · Testing independence in a contingency table</div>
+  64 sets of triplets, cross-classified by number of boys ($3,2,1,0$ boys — four rows) and mother's age (under 30 / over 30 — two columns). Cell counts: $\begin{smallmatrix}5&6\\8&10\\9&13\\7&6\end{smallmatrix}$ with row totals $11,18,22,13$ and column totals $29,35$. Is the sex split independent of the mother's age?
+  <div class="callout intuition"><span class="tag">What it tests</span>A two-way (contingency) <b>independence</b> test. $H_0:\theta_{ij}=\alpha_i\beta_j$ (cell probability = row prob × column prob). Expected $e_{ij}=\dfrac{(\text{row total})(\text{col total})}{n}$, statistic $\Lambda=2\sum_i\sum_j y_{ij}\ln\tfrac{y_{ij}}{e_{ij}}$, and <b>df $=(a-1)(b-1)$</b> for an $a\times b$ table.</div>
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <b>1. Model.</b> $\vec Y\sim\text{Multinomial}(n=64;\vec\theta)$, with $y_{ij}$ = count of triplet-sets in boys-category $i$ and age-group $j$.
+  <br><b>2. Hypotheses.</b> $H_0:\theta_{ij}=\alpha_i\beta_j$ for all $(i,j)$ (independence), where $\alpha_i=P(\text{row }i)$, $\beta_j=P(\text{col }j)$; $H_a:$ at least one $\theta_{ij}\neq\alpha_i\beta_j$.
+  <br><b>3. Expected counts.</b> $e_{ij}=\dfrac{r_i c_j}{n}$: e.g. $e_{11}=\dfrac{11\times29}{64}=4.98$ and $e_{42}=\dfrac{13\times35}{64}=7.11$; the full grid is $\begin{smallmatrix}4.98&6.02\\8.16&9.84\\9.97&12.03\\5.89&7.11\end{smallmatrix}$. (Because one expected count dips near 5, the instructor <b>merges</b> two boy-rows, leaving 3 effective rows.)
+  <br><b>4. Statistic &amp; p-value.</b> $\lambda=2\sum_i\sum_j y_{ij}\ln\dfrac{y_{ij}}{e_{ij}}=0.557$. With the merge, df $=(3-1)(2-1)=2$, so $p=P\!\big(\chi^2_2\ge0.557\big)=0.757$.
+  <br><b>5. Conclude.</b> $p=0.757\gt0.10$ ⇒ <b>no evidence</b> against independence: the sex split of triplets looks unrelated to the mother's age. <i>(Keeping the full $4\times2$ table, df $=3$ and $p\approx0.91$ — same verdict; the merge only matters when an expected count is small.)</i></div></details></div>
+
+  <div class="prob"><div class="pn">Demo 5 · Ch 6 · Reading <code>lm()</code> + testing a slope + prediction interval</div>
+  20 movies: starring-actor value $x$ vs box-office gross $y$, fit $Y_i\sim G(\alpha+\beta x_i,\sigma)$. R reports $\hat\alpha=32.044$, $\hat\beta=3.624$ (SE $1.270$), residual standard error $s_e=100.7$ on 18 df, and $S_{xx}=6283.422$, $\bar x=43.03$.
+  <div class="callout intuition"><span class="tag">What it tests</span>Three skills at once: <b>reading</b> an <code>lm()</code> printout (Estimate $=\hat\beta_j$, Std.&nbsp;Error $=\operatorname{se}(\hat\beta_j)=s_e/\sqrt{S_{xx}}$, t&nbsp;value $=\hat\beta_j/\operatorname{se}$, residual std error $=s_e=\hat\sigma$ on $n-2$ df); <b>testing the slope</b> with $t(n-2)$; and a <b>prediction interval</b>, which carries an extra "$1+$" a mean-CI does not.</div>
+  <details class="yt"><summary>Step-by-step solution</summary><div class="yt-body">
+  <b>(a) Is the model adequate?</b> Check the diagnostic plots: residuals vs fitted (want mean $0$, constant spread, no pattern), and a normal Q-Q plot (want points on the line). Here one movie grosses far above the line — a possible <b>outlier</b> — and the Q-Q plot bends in the upper tail, a mild departure from normality. Otherwise the fit is acceptable.
+  <br><b>(b) Is there a linear relationship?</b> $H_0:\beta=0$ vs $H_a:\beta\neq0$. $d=\dfrac{|\hat\beta|}{s_e/\sqrt{S_{xx}}}=\dfrac{3.624}{100.7/\sqrt{6283.422}}=\dfrac{3.624}{1.270}=2.853$, and $T\sim t(n-2)=t(18)$. So $p=2\,P(t_{18}\ge2.853)=0.0105$ ⇒ $0.01\lt p\le0.05$: <b>evidence</b> of a linear relationship between actor value and gross.
+  <br><b>(c) 95% prediction interval for a movie with $x=50$.</b> Point prediction $\hat\mu(50)=32.044+3.624(50)=213.244$. A <b>prediction</b> interval (for a new $Y$, not the mean) is
+  $$\hat\mu(x)\pm a\,s_e\sqrt{1+\tfrac1n+\tfrac{(x-\bar x)^2}{S_{xx}}},\quad a=t_{18;0.95}=2.10.$$
+  $=213.244\pm2.10(100.7)\sqrt{1+\tfrac1{20}+\tfrac{(50-43.03)^2}{6283.422}}=213.244\pm217.58=(-4.34,\ 430.83)$. The band is huge (and even dips below 0) because gross is highly variable — that "$1+$" under the root is what makes a prediction interval far wider than a CI for the mean.</div></details></div>
+
+  <div class="callout pitfall"><span class="tag">Five things to carry into the exam</span><b>(1)</b> Pick the right reference distribution for the LRT: $\chi^2(1)$ for one parameter, $\chi^2(k-1-p)$ for a fitted count model, $\chi^2\big((a-1)(b-1)\big)$ for an $a\times b$ independence table. <b>(2)</b> In goodness-of-fit, <b>merge</b> any cell with expected $\lt5$ before computing df. <b>(3)</b> Pool with $s_p^2$, but <b>take the square root</b> before dividing (Demo 2). <b>(4)</b> A <b>prediction</b> interval has the extra $1+$ inside the root; a CI for $\mu(x)$ does not. <b>(5)</b> From an <code>lm()</code> printout, $\operatorname{se}(\hat\beta_1)=s_e/\sqrt{S_{xx}}$ and residual df $=n-2$ — read them off, don't recompute.</div>
 </section>
 
 <!-- ============================ FORMULA SHEET ============================ -->

@@ -133,8 +133,67 @@ $p=2(1-P(Z\le2.08))=2(1-0.9812)=0.0376$ ⇒ **reject $H_0$**.
 
 ---
 
+## Part B — Instructor review session: five more worked demonstrations
+
+*These are the problems from the instructor's final-review session (10 Dec 2026): one per later-chapter method, taught the same way (method first, then every step). Different data from Part A — the same techniques drilled twice. All arithmetic re-checked by computer; one slip on the posted slide is flagged where it occurs.*
+
+**The 5-step hypothesis-test recipe (used in every demo):** (1) propose a **model** indexed by $\theta$; (2) state $H_0$ (and $H_1$); (3) pick a **discrepancy measure** $D(Y)$ with $D=0$ = best agreement, larger = worse, and let $d=D(y)$; (4) compute the **p-value** $=P(D\ge d;H_0)$; (5) **conclude** by strength of evidence ($p>0.10$ none · $0.05$–$0.10$ weak · $0.01$–$0.05$ evidence · $0.001$–$0.01$ strong · $\le0.001$ very strong).
+
+### Demo 1 — Ch 5 · Likelihood ratio test for one parameter
+**Setup.** 20 computer power systems are stress-tested at 70 °C; failure times (hours) average $\bar y=934.93$. Is the mean failure time $\theta=1000$?
+**Method.** When $H_0$ fixes one parameter $\theta$ of any model, use the LRT: $\Lambda(\theta_0)=-2\ln\frac{L(\theta_0)}{L(\tilde\theta)}\sim\chi^2(1)$; only **large** values are evidence against $H_0$. Failure times are continuous, skewed, $\ge0$ ⇒ **Exponential** model.
+1. **Model.** $Y_i\sim\text{Exponential}(\theta)$, $f(y;\theta)=\tfrac1\theta e^{-y/\theta}$, $E(Y)=\theta$; MLE $\hat\theta=\bar y=934.93$.
+2. **Hypotheses.** $H_0:\theta=1000$ vs $H_1:\theta\neq1000$.
+3. **Statistic.** $L(\theta)=\theta^{-n}e^{-n\bar y/\theta}$, so $\lambda(\theta_0)=-2\big[n\ln\tfrac{\hat\theta}{\theta_0}+n\bar y(\tfrac1{\hat\theta}-\tfrac1{\theta_0})\big]=0.0885$.
+4. **p-value.** $\Lambda\sim\chi^2(1)$ ⇒ $p=P(\chi^2_1\ge0.0885)=0.766$.
+5. **Conclude.** $p>0.10$ ⇒ **no evidence** against $H_0$; a 1000-hour mean is consistent with the data.
+
+### Demo 2 — Ch 6 · Two-sample Gaussian, common variance
+**Setup.** Directed-reading program. Treatment: $n_1=21$, $\bar y_1=51.48$, $s_1=11.01$. Control: $n_2=23$, $\bar y_2=41.52$, $s_2=17.15$. Do the mean scores differ?
+**Method.** Two **independent** groups (not paired), Gaussian, variance unknown but assumed **equal** ⇒ pool into $s_p^2$ and use $d=\frac{|\bar y_1-\bar y_2|}{s_p\sqrt{1/n_1+1/n_2}}\sim t(n_1+n_2-2)$.
+1. **Model.** $Y_{1i}\sim G(\mu_1,\sigma)$, $Y_{2i}\sim G(\mu_2,\sigma)$, independent. Paired? No. Equal variance? $s_2^2/s_1^2=2.4<4$, so pooling is fine.
+2. **Hypotheses.** $H_0:\mu_1-\mu_2=0$ vs $H_a:\mu_1-\mu_2\neq0$.
+3. **Pool, then statistic.** $s_p^2=\frac{20(11.01^2)+22(17.15^2)}{42}=211.788$, so $s_p=\sqrt{211.788}=14.55$. Then $d=\frac{|51.48-41.52|}{14.55\sqrt{1/21+1/23}}=\frac{9.96}{14.55\times0.3018}=\frac{9.96}{4.392}=2.27$.
+4. **p-value.** $T\sim t(42)$ ⇒ $p=2P(t_{42}\ge2.27)\approx0.029$.
+5. **Conclude.** $0.01<p\le0.05$ ⇒ there **is evidence** against $H_0$: the program raises the mean score.
+
+> ⚠️ **Slip on the posted slide.** The annotated slide shows $d=0.2066$, $p=0.8373$ ("no evidence") — a live-session arithmetic slip: it divided by $s_p^2=211.788$ instead of $s_p=\sqrt{211.788}=14.55$. The correct division is $9.96/(14.55\times0.302)=2.27$, giving $p\approx0.029$. The **method** on the slide is right; only the final number is off, and the real conclusion flips to *evidence the program works* (the classic DRP result). **Always square-root $s_p^2$ before dividing.**
+
+### Demo 3 — Ch 7 · Goodness of fit: is a Poisson model right?
+**Setup.** Crosby's points-per-game over $n=783$ games: games with $0,1,2,3,4,5,6,\ge7$ points $=219,259,185,90,24,4,2,0$; mean $\bar x=1.31$. Does Poisson fit?
+**Method.** Estimate the parameter, get **expected** counts $e_j=nP(X=j)$, measure fit with $\Lambda=2\sum y_j\ln\frac{y_j}{e_j}$ (or Pearson $D=\sum\frac{(y_j-e_j)^2}{e_j}$). **Merge any cell with expected $<5$**; **df $=k-1-p$** ($k$ = categories after merging, $p$ = estimated parameters).
+1. **Model.** $X\sim\text{Poisson}(\mu)$, $f(x;\mu)=\frac{\mu^xe^{-\mu}}{x!}$; $\hat\mu=\bar x=1.31$ ⇒ $p=1$ parameter estimated.
+2. **Hypotheses.** $H_0$: a Poisson model is appropriate.
+3. **Expected.** $e_0=783e^{-1.31}=211.27$; then $272.76,181.28,79.16,25.92,6.79,1.48,0.28$. The last three are $\le5$ ⇒ **merge $\{5,6,\ge7\}$**: observed $4+2+0=6$, expected $\approx8.55$. Now $k=6$ categories.
+4. **Statistic & p-value.** $\lambda=2\sum y_j\ln\frac{y_j}{e_j}=4.057$; df $=6-1-1=4$ ⇒ $p=P(\chi^2_4\ge4.057)=0.398$.
+5. **Conclude.** $p>0.10$ ⇒ **no evidence** against Poisson; the model fits.
+
+### Demo 4 — Ch 7 · Testing independence in a contingency table
+**Setup.** 64 triplet-sets by number of boys (3/2/1/0 — four rows) × mother's age (under 30 / over 30). Counts $\left[\begin{smallmatrix}5&6\\8&10\\9&13\\7&6\end{smallmatrix}\right]$; row totals $11,18,22,13$; column totals $29,35$. Is sex split independent of mother's age?
+**Method.** $H_0:\theta_{ij}=\alpha_i\beta_j$ (cell prob = row × column). Expected $e_{ij}=\frac{(\text{row total})(\text{col total})}{n}$; statistic $\Lambda=2\sum_i\sum_j y_{ij}\ln\frac{y_{ij}}{e_{ij}}$; **df $=(a-1)(b-1)$**.
+1. **Model.** $\vec Y\sim\text{Multinomial}(64;\vec\theta)$, $y_{ij}$ = count in boys-row $i$, age-column $j$.
+2. **Hypotheses.** $H_0:\theta_{ij}=\alpha_i\beta_j$ for all $(i,j)$; $H_a:$ at least one $\theta_{ij}\neq\alpha_i\beta_j$.
+3. **Expected.** $e_{ij}=\frac{r_ic_j}{n}$: e.g. $e_{11}=\frac{11\times29}{64}=4.98$, $e_{42}=\frac{13\times35}{64}=7.11$; full grid $\left[\begin{smallmatrix}4.98&6.02\\8.16&9.84\\9.97&12.03\\5.89&7.11\end{smallmatrix}\right]$. One expected count dips near 5, so merge two boy-rows (3 effective rows).
+4. **Statistic & p-value.** $\lambda=0.557$; with the merge df $=(3-1)(2-1)=2$ ⇒ $p=P(\chi^2_2\ge0.557)=0.757$.
+5. **Conclude.** $p>0.10$ ⇒ **no evidence** against independence. *(Full $4\times2$ table, df $=3$: $p\approx0.91$ — same verdict; merging only matters when an expected count is small.)*
+
+### Demo 5 — Ch 6 · Reading `lm()` + slope test + prediction interval
+**Setup.** 20 movies: actor value $x$ vs gross $y$, $Y_i\sim G(\alpha+\beta x_i,\sigma)$. R gives $\hat\alpha=32.044$, $\hat\beta=3.624$ (SE $1.270$), residual std error $s_e=100.7$ on 18 df, $S_{xx}=6283.422$, $\bar x=43.03$.
+**Method.** Read `lm()`: Estimate $=\hat\beta_j$, Std. Error $=\text{se}(\hat\beta_j)=s_e/\sqrt{S_{xx}}$, t value $=\hat\beta_j/\text{se}$, residual std error $=s_e=\hat\sigma$ on $n-2$ df.
+**(a) Adequacy.** Residuals-vs-fitted (want mean 0, constant spread, no pattern) and a normal Q-Q plot (points on the line). Here one movie grosses far above the line (**outlier**) and the Q-Q plot bends in the upper tail (mild non-normality); otherwise acceptable.
+**(b) Linear relationship?** $H_0:\beta=0$ vs $H_a:\beta\neq0$. $d=\frac{|\hat\beta|}{s_e/\sqrt{S_{xx}}}=\frac{3.624}{100.7/\sqrt{6283.422}}=\frac{3.624}{1.270}=2.853$, $t(18)$ ⇒ $p=2P(t_{18}\ge2.853)=0.0105$: **evidence** of a linear relationship.
+**(c) 95% prediction interval at $x=50$.** $\hat\mu(50)=32.044+3.624(50)=213.244$; a **prediction** interval is $\hat\mu(x)\pm a\,s_e\sqrt{1+\tfrac1n+\tfrac{(x-\bar x)^2}{S_{xx}}}$ with $a=t_{18;0.95}=2.10$:
+$$213.244\pm2.10(100.7)\sqrt{1+\tfrac1{20}+\tfrac{(50-43.03)^2}{6283.422}}=213.244\pm217.58=(-4.34,\ 430.83).$$
+The band is huge (dips below 0) because gross is highly variable — the extra "$1+$" under the root is what makes a prediction interval far wider than a CI for the mean.
+
+---
+
 ### Exam-day reminders
 - **Name the test first**, then plug in. Two-way → $(a-1)(b-1)$ df; two-sample → $n_1+n_2-2$; regression/slope → $n-2$.
+- **LRT reference distribution:** $\chi^2(1)$ for one parameter · $\chi^2(k-1-p)$ for a fitted count model · $\chi^2((a-1)(b-1))$ for an independence table.
+- **Goodness of fit:** merge any cell with expected $<5$ before counting df.
+- **Pool then square-root:** $s_p^2$ must become $s_p=\sqrt{s_p^2}$ before you divide.
+- **Prediction interval** has an extra $1+$ under the root; a CI for $\mu(x)$ does not.
 - On the formula sheet, $t_{n;p}$ / $z_p$ / $\chi^2_{n;p}$ have the **confidence level** as the subscript — don't re-split to 0.975.
 - **Pooled** s.e. for a two-proportion *test* (common $\theta$ under $H_0$); **unpooled** for a two-proportion *CI*.
 - One-sided vs two-sided: halve the p-value only when the alternative points one way.
